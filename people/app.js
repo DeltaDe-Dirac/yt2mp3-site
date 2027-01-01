@@ -185,9 +185,20 @@ const TEXTS = {
       return row;
     }), ...(data.k[3] ? [] : [make('p', 'sub', t('empty'))]));
     const n = total();
+    guard();
     get('send').textContent = n ? t('send', {n}) : t('none');
     get('send').disabled = !n || !inside || sent;
     get('status').textContent = sent ? t('sent') : note || (inside ? '' : t('outside'));
+  }
+
+  // The cross closes the page. Telegram asks first while there are changes that were not applied.
+  let guarded = false;
+  function guard() {
+    const want = total() > 0 && !sent;
+    if (!inside || want === guarded || !app.isVersionAtLeast('6.2')) return;
+    guarded = want;
+    if (want) app.enableClosingConfirmation();
+    else app.disableClosingConfirmation();
   }
 
   // Close the page, telling the bot what to show next. Changes that were not applied are lost, so ask first.
@@ -196,6 +207,7 @@ const TEXTS = {
     const go = () => {
       if (sent) return;
       sent = true;
+      guard();
       try { app.sendData('p1:' + data.n + ':' + next); } catch { app.close(); }
     };
     if (total() && app.isVersionAtLeast('6.2')) app.showConfirm(t('leave'), yes => { if (yes) go(); });
@@ -219,7 +231,7 @@ const TEXTS = {
     if (data.o || data.e < data.z) {
       get('rows').textContent = t('rows', {a: data.o + 1, b: data.e, z: data.z});
       if (data.e < data.z) get('pages').append(button(t('more'), () => leave('from:' + data.e)));
-      if (data.o) get('pages').append(button(t('first'), () => leave('close')));
+      if (data.o) get('pages').append(button(t('first'), () => leave('from:0')));
       get('pages').hidden = false;
     }
     get('add').addEventListener('submit', e => {
@@ -239,18 +251,12 @@ const TEXTS = {
       const rows = [...[...changes.add].map(([number, {name, link}]) => ['add', number, name, link]),
         ...[...changes.note].map(([number, name]) => ['note', number, name]),
         ...['link', 'unlink', 'del', 'free'].flatMap(k => [...changes[k]].map(x => [k, x]))];
-      try {
-        app.sendData('p1:' + data.n + ':' + JSON.stringify(rows));
-        sent = true;
-      } catch { note = t('failed'); }
+      sent = true;
+      guard();
+      try { app.sendData('p1:' + data.n + ':' + JSON.stringify(rows)); } catch { sent = false; note = t('failed'); }
       draw();
     });
     document.querySelector('main').hidden = document.querySelector('footer').hidden = false;
-    // An arrow instead of the cross: after the cross Telegram does not bring the bot's buttons back.
-    if (inside && app.isVersionAtLeast('6.1')) {
-      app.BackButton.onClick(() => leave('close'));
-      app.BackButton.show();
-    }
     draw();
   }
 

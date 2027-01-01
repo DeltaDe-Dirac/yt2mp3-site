@@ -368,9 +368,9 @@ const TEXTS = {
     // With an arrow in its place the page can tell the bot, and the bot shows them again.
     if (valid && app.isVersionAtLeast('6.1')) {
       app.BackButton.onClick(() => {
-        if (sent) return;
-        sent = true;
-        try { app.sendData('v1:' + code + ':close'); } catch { app.close(); }
+        // The page closes in any case, also when the message to the bot did not go through
+        if (!sent) { sent = true; try { app.sendData('v1:' + code + ':close'); } catch { /* below */ } }
+        setTimeout(() => app.close(), 400);
       });
       app.BackButton.show();
     }
