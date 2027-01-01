@@ -5,8 +5,7 @@
 // Without b the page was opened by the previous bot, from a button under the message field, and sendData works.
 const TEXTS = {
   en: {title: 'People', space: 'Storage', of: 'of', gb: 'GB', week: 'MP3 in 7 days', all: 'MP3 in all', joined: 'Joined',
-    since: 'Counting since {d}. Your own downloads are included: {w} in 7 days, {a} in all.', notYet: 'Counting starts with the next MP3.',
-    people: 'People', nobody: 'Nobody yet. Add the first number with the plus.', shut: 'Close', you: 'You, the admin', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
+    people: 'People', nobody: 'Nobody yet. Add the first number with the plus.', shut: 'Close', you: 'Admin', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
     add: 'Add a number', name: 'Name or note', withLink: 'Also make a personal link', addButton: 'Add to the list',
     saveNote: 'Change the name', link: 'Make a personal link', remove: 'Remove', undo: 'Undo', free: 'Unblock',
     black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
@@ -17,8 +16,7 @@ const TEXTS = {
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
     badLink: 'Nothing to show. Open this page with the button in the bot.', outside: 'Open this page with the button in the bot: it cannot send from here.'},
   ru: {title: 'Люди', space: 'Память', of: 'из', gb: 'ГБ', week: 'MP3 за 7 дней', all: 'MP3 всего', joined: 'Вошли',
-    since: 'Считаю с {d}. Ваши загрузки тоже входят: {w} за 7 дней, {a} всего.', notYet: 'Счёт начнётся со следующего MP3.',
-    people: 'Люди', nobody: 'Пока никого. Добавьте первый номер плюсом.', shut: 'Закрыть', you: 'Вы, администратор', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
+    people: 'Люди', nobody: 'Пока никого. Добавьте первый номер плюсом.', shut: 'Закрыть', you: 'Админ', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
     add: 'Добавить номер', name: 'Имя или заметка', withLink: 'Сразу сделать личную ссылку', addButton: 'Добавить в список',
     saveNote: 'Изменить имя', link: 'Сделать личную ссылку', remove: 'Убрать', undo: 'Отменить', free: 'Разблокировать',
     black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
@@ -29,8 +27,7 @@ const TEXTS = {
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
     badLink: 'Показать нечего. Откройте страницу кнопкой в боте.', outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.'},
   he: {title: 'אנשים', space: 'אחסון', of: 'מתוך', gb: 'GB', week: 'MP3 ב-7 ימים', all: 'MP3 בסך הכול', joined: 'הצטרפו',
-    since: 'הספירה מאז {d}. גם ההורדות שלכם כלולות: {w} ב-7 ימים, {a} בסך הכול.', notYet: 'הספירה תתחיל ב-MP3 הבא.',
-    people: 'אנשים', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון בכפתור הפלוס.', shut: 'סגירה', you: 'אתם, המנהל', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
+    people: 'אנשים', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון בכפתור הפלוס.', shut: 'סגירה', you: 'מנהל', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
     add: 'הוספת מספר', name: 'שם או הערה', withLink: 'ליצור גם קישור אישי', addButton: 'הוספה לרשימה',
     saveNote: 'שינוי השם', link: 'יצירת קישור אישי', remove: 'הסרה', undo: 'ביטול', free: 'שחרור מחסימה',
     black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
@@ -433,7 +430,6 @@ const TEXTS = {
     get('week').textContent = data.w[0];
     get('all').textContent = data.w[1];
     get('joined').textContent = '\u2066' + joined + ' / ' + people + '\u2069';
-    get('since').textContent = data.s ? t('since', {d: day(data.s), w: data.a[0], a: data.a[1]}) : t('notYet');
     tabs();
     remember();
     if (data.f) open = data.f[0];       // the button came for this person's earlier conversions

@@ -21,7 +21,6 @@ dl div:last-child{border:0}
 dt{font-size:14px;color:var(--label)}
 dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 #week{color:var(--num)}
-#since{grid-column:1/-1;margin:6px 0 0;font-size:12px;color:var(--label)}
 #tabs{display:flex;gap:6px;margin:0 0 10px;padding:5px;border-radius:16px;background:var(--panel)}
 #tabs button{flex:1 1 0;min-width:0;min-height:62px;margin:0;padding:6px 4px;border-color:transparent;font-size:13px;line-height:1.2;color:var(--label);background:none}
 #tabs b{display:block;margin-top:3px;font-size:17px;color:var(--text)}
@@ -29,7 +28,7 @@ dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 #tabs [aria-selected=true] b{color:var(--mark)}
 h3{margin:0 0 8px;font-size:16px}
 body.plus{padding-bottom:172px}
-#plus{position:fixed;right:16px;bottom:90px;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin:0;padding:0 0 4px;border-color:var(--mark);border-radius:50%;font-size:34px;line-height:1;color:var(--on);background:var(--go);filter:var(--halo)}
+#plus{position:fixed;inset-inline-start:16px;bottom:90px;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin:0;padding:0 0 4px;border-color:var(--mark);border-radius:50%;font-size:34px;line-height:1;color:var(--on);background:var(--go);filter:var(--halo)}
 #adding{top:12px;bottom:auto;width:min(448px,calc(100% - 32px));max-height:calc(100dvh - 24px);margin:0 auto;padding:16px;overflow:auto;border:1px solid var(--track);border-radius:16px;color:var(--text);background:var(--hole)}
 #adding::backdrop{background:#000a}
 #adding h3{margin-inline-end:44px;font-size:18px;line-height:36px}
