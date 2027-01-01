@@ -1,0 +1,29 @@
+:root{--text:var(--tg-theme-text-color,#172333);--bg:var(--tg-theme-bg-color,#fff);--soft:var(--tg-theme-secondary-bg-color,#edf2f7);--accent:var(--tg-theme-button-color,#1769ac);--on:var(--tg-theme-button-text-color,#fff)}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font:16px system-ui,sans-serif;text-align:center;color:var(--text);background:var(--bg);-webkit-user-select:none;user-select:none}
+main{max-width:480px;margin:0 auto}
+[hidden]{display:none!important}
+.times{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:start;font-size:14px}
+.times input,.times output{display:block;width:100%;margin-top:4px;padding:8px 2px;border:0;border-radius:10px;font:600 20px system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;color:inherit;background:transparent}
+.times input{background:var(--soft);-webkit-user-select:text;user-select:text}
+.times input:focus{outline:2px solid var(--accent)}
+.times input:disabled{opacity:.6}
+#rail{position:relative;height:104px;margin:12px 24px 0;touch-action:none}
+#rail:before,#span{content:'';position:absolute;top:49px;height:6px;border-radius:3px}
+#rail:before{left:0;right:0;background:currentColor;opacity:.2}
+#span{background:var(--accent)}
+.thumb{position:absolute;width:48px;height:52px;transform:translateX(-50%);touch-action:none;cursor:ew-resize;outline:none}
+#left{top:0}
+#right{bottom:0}
+.thumb:after{content:'';position:absolute;left:10px;width:28px;height:42px;border-radius:10px;background:var(--accent);opacity:.6}
+#left:after{bottom:0}
+#right:after{top:0}
+.thumb.active:after{opacity:1}
+.thumb:focus-visible:after{outline:2px solid var(--text);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;margin:0 4px;font-size:13px;opacity:.7}
+p{margin:12px 0 8px;font-size:14px;min-height:1.3em}
+.row{display:flex;gap:6px}
+button{flex:1;min-width:0;min-height:46px;padding:4px;border:0;border-radius:12px;font:inherit;color:inherit;background:var(--soft)}
+button:disabled{opacity:.5}
+#convert{width:100%;margin-top:10px;min-height:52px;font-weight:600}
+#convert,[aria-pressed=true]{color:var(--on);background:var(--accent)}
