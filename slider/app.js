@@ -285,13 +285,17 @@ const TEXTS = {
     get('marks').appendChild(el);
   }
 
+  // Telegram for Android minimizes the page as soon as it opens the bot's chat, and a minimized page cannot close itself.
+  // It opens the chat at once when it remembers the bot's name, so the name comes in a new mix of capital and small letters
+  // (they mean the same bot): Telegram then asks its server first, and the page closes in the meantime.
+  const mixed = name => name.replace(/[a-z]/gi, x => Math.random() < .5 ? x.toLowerCase() : x.toUpperCase());
   get('full').addEventListener('click', () => { full = !full; note = ''; draw(); });
   get('convert').addEventListener('click', () => {
     if (!valid || !inside || sent || held.start || held.end) return;
     try {
       if (bot) {
-        app.openTelegramLink('https://t.me/' + bot + '?start=v1-' + code + (full ? '-full' : '-' + start + '-' + end));
-        setTimeout(() => app.close(), 300);
+        app.openTelegramLink('https://t.me/' + mixed(bot) + '?start=v1-' + code + (full ? '-full' : '-' + start + '-' + end));
+        app.close();
       } else app.sendData('v1:' + code + (full ? ':full' : ':trim:' + start + ':' + end));      // a button under the message field
       sent = true;
     } catch {

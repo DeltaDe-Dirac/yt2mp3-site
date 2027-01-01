@@ -138,11 +138,15 @@ const TEXTS = {
     }
     return out;
   }
+  // Telegram for Android minimizes the page as soon as it opens the bot's chat, and a minimized page cannot close itself.
+  // It opens the chat at once when it remembers the bot's name, so the name comes in a new mix of capital and small letters
+  // (they mean the same bot): Telegram then asks its server first, and the page closes in the meantime.
+  const mixed = name => name.replace(/[a-z]/gi, x => Math.random() < .5 ? x.toLowerCase() : x.toUpperCase());
   function toBot(rows, before) {
     if (!bot) return app.sendData('p1:' + data.n + ':' + before);
     const packed = btoa(String.fromCharCode(...pack(rows))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    app.openTelegramLink('https://t.me/' + bot + '?start=p1-' + data.n + packed);
-    setTimeout(() => app.close(), 300);
+    app.openTelegramLink('https://t.me/' + mixed(bot) + '?start=p1-' + data.n + packed);
+    app.close();
   }
   const clean = name => name.replace(/\p{C}/gu, '').trim();       // the bot drops invisible characters too
 
