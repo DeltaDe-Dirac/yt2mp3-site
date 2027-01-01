@@ -2,7 +2,7 @@
 // Selects a time range and hands it to the bot through Telegram.WebApp.sendData.
 // The page gets only a duration (d) and a one-time code (j); the bot re-checks both.
 (() => {
-  const MIN = 5;
+  const MIN = 10;
   const query = new URLSearchParams(location.search);
   const d = query.get('d') || '', code = query.get('j') || '';
   const valid = /^[1-9][0-9]{0,4}$/.test(d) && Number(d) <= 86400 && /^[A-Za-z0-9_-]{8,32}$/.test(code);
