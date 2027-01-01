@@ -2,25 +2,25 @@
 // Selects a time range and hands it to the bot through Telegram.WebApp.sendData.
 // The page gets only a duration (d) and a one-time code (j); the bot re-checks both.
 const TEXTS = {
-  en: {title: 'Choose a part', start: 'Start', length: 'Length', end: 'End', full: 'Full track', reset: 'Reset', convert: 'Convert',
-    minute: 'm', movesStart: 'The buttons move the start', movesEnd: 'The buttons move the end',
+  en: {title: 'Choose a part', start: 'Start', length: 'Length', end: 'End', full: 'Full track', convert: 'Convert',
+    near: 'A part is at least 10 seconds',
     badLink: 'The link is incomplete. Open this page with the button in the bot.', sent: 'Sent to the bot.',
     outside: 'Open this page with the button in the bot: it cannot send from here.', whole: 'The full track',
-    hint: 'Drag the handles or type the time', badTime: 'Could not read the time. Example: 1:02:03 or 2:45',
+    hint: 'Turn the circles: one full turn is a minute', badTime: 'Could not read the time. Example: 1:02:03 or 2:45',
     fixed: 'Corrected: a part is at least 10 seconds and stays inside the track',
     failed: 'Not sent. Close this page and open it again with the button in the bot.'},
-  ru: {title: 'Выбор отрезка', start: 'Начало', length: 'Длина', end: 'Конец', full: 'Целиком', reset: 'Сбросить', convert: 'Конвертировать',
-    minute: 'м', movesStart: 'Кнопки двигают начало', movesEnd: 'Кнопки двигают конец',
+  ru: {title: 'Выбор отрезка', start: 'Начало', length: 'Длина', end: 'Конец', full: 'Весь трек', convert: 'Конвертировать',
+    near: 'Отрезок не короче 10 секунд',
     badLink: 'Ссылка неполная. Откройте страницу кнопкой в боте.', sent: 'Отправлено боту.',
-    outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.', whole: 'Запись целиком',
-    hint: 'Двигайте ручки или впишите время', badTime: 'Не понял время. Пример: 1:02:03 или 2:45',
+    outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.', whole: 'Весь трек',
+    hint: 'Крутите кружки: один оборот – минута', badTime: 'Не понял время. Пример: 1:02:03 или 2:45',
     fixed: 'Поправил: отрезок от 10 секунд и в пределах записи',
     failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.'},
-  he: {title: 'בחירת קטע', start: 'התחלה', length: 'אורך', end: 'סוף', full: 'הקובץ המלא', reset: 'איפוס', convert: 'המרה',
-    minute: 'ד׳', movesStart: 'הכפתורים מזיזים את ההתחלה', movesEnd: 'הכפתורים מזיזים את הסוף',
+  he: {title: 'בחירת קטע', start: 'התחלה', length: 'אורך', end: 'סוף', full: 'הקובץ המלא', convert: 'המרה',
+    near: 'קטע הוא 10 שניות לפחות',
     badLink: 'הקישור לא שלם. פתחו את הדף מהכפתור בבוט.', sent: 'נשלח לבוט.',
     outside: 'פתחו את הדף מהכפתור בבוט: מכאן אי אפשר לשלוח.', whole: 'הקובץ המלא',
-    hint: 'גררו את הידיות או הקלידו זמן', badTime: 'לא הבנתי את הזמן. דוגמה: 1:02:03 או 2:45',
+    hint: 'סובבו את העיגולים: סיבוב מלא הוא דקה', badTime: 'לא הבנתי את הזמן. דוגמה: 1:02:03 או 2:45',
     fixed: 'תיקנתי: קטע של 10 שניות לפחות ובתוך ההקלטה',
     failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.'},
 };
@@ -36,6 +36,7 @@ const TEXTS = {
   const short = duration <= MIN;
   const get = id => document.getElementById(id);
   const ui = {start: get('start'), end: get('end'), left: get('left'), right: get('right')};
+  const disc = get('disc'), knobs = {start: get('knobStart'), end: get('knobEnd')};
   let start = 0, end = duration, full = short, active = 'start', drag = null, sent = false, note = '';
 
   const two = n => String(n).padStart(2, '0');
@@ -58,20 +59,26 @@ const TEXTS = {
       ui[name].disabled = off || full;
       thumb.style.left = (duration ? 100 * value / duration : 0) + '%';
       thumb.classList.toggle('active', active === name);
-      thumb.setAttribute('aria-valuemin', low);
-      thumb.setAttribute('aria-valuemax', high);
-      thumb.setAttribute('aria-valuenow', value);
-      thumb.setAttribute('aria-valuetext', show(value));
+      knobs[name].setAttribute('transform', 'rotate(' + value % 60 * 6 + ')');
+      for (const el of [thumb, knobs[name]]) {
+        el.setAttribute('aria-valuemin', low);
+        el.setAttribute('aria-valuemax', high);
+        el.setAttribute('aria-valuenow', value);
+        el.setAttribute('aria-valuetext', show(value));
+      }
     }
     get('span').style.left = ui.left.style.left;
     get('span').style.right = (duration ? 100 - 100 * b / duration : 0) + '%';
     get('length').textContent = show(b - a);
     get('total').textContent = show(duration);
-    get('editor').hidden = full || !valid;
-    get('which').textContent = active === 'start' ? text.movesStart : text.movesEnd;
+    for (const id of ['bar', 'dial']) {
+      get(id).hidden = short || !valid;
+      get(id).classList.toggle('off', off || full);
+    }
+    get('middle').textContent = show(b - a);
+    if (disc.lastElementChild !== knobs[active]) disc.appendChild(knobs[active]);    // the circle in use is on top
     get('full').setAttribute('aria-pressed', String(full));
-    get('full').disabled = get('reset').disabled = off || short;
-    for (const b of get('steps').children) b.disabled = off;
+    get('full').disabled = off || short;
     get('convert').disabled = off || !inside;
     get('status').textContent = !valid ? text.badLink
       : sent ? text.sent
@@ -88,11 +95,11 @@ const TEXTS = {
     else end = Math.min(duration, Math.max(start + MIN, value));
     draw();
   }
-  const now = name => name === 'start' ? start : end;
+  function now(name) { return name === 'start' ? start : end; }
 
   for (const [name, thumb] of [['start', ui.left], ['end', ui.right]]) {
     thumb.addEventListener('pointerdown', e => {
-      if (drag || sent || full || e.button !== 0) return;
+      if (drag || spin || sent || full || e.button !== 0) return;
       const width = get('rail').getBoundingClientRect().width;
       if (!width) return;
       e.preventDefault();
@@ -106,7 +113,16 @@ const TEXTS = {
       if (mine(e)) move(name, drag.from + (e.clientX - drag.x) * duration / drag.width);
     });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
-      thumb.addEventListener(type, e => { if (mine(e)) drag = null; });
+      thumb.addEventListener(type, e => {
+        if (!mine(e)) return;
+        const {from, width} = drag;
+        drag = null;
+        // the handles cover each other: a tap brings the lower one up
+        if (type === 'pointerup' && now(name) === from && (end - start) * width / duration < 16) {
+          active = name === 'start' ? 'end' : 'start';
+          draw();
+        }
+      });
     thumb.addEventListener('keydown', e => {
       const step = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -60, PageUp: 60}[e.key];
       if (step) { e.preventDefault(); move(name, now(name) + step); }
@@ -124,14 +140,84 @@ const TEXTS = {
       } else draw();
     });
   }
-  get('steps').addEventListener('click', e => {
-    const step = Number(e.target.dataset.step);
-    if (step) move(active, now(active) + step);
+
+  // The disc: one full turn is a minute. Both circles are on one track; a tap on a pair brings the lower one up.
+  const RADIUS = 82;
+  let spin = null, ticked = 0;
+  function tick() {
+    const t = performance.now();
+    if (t - ticked < 25) return;
+    ticked = t;
+    try {
+      if (inside && app.isVersionAtLeast('6.1')) app.HapticFeedback.selectionChanged();
+    } catch { /* an old app: no vibration */ }
+  }
+  function point(e) {
+    const box = disc.getBoundingClientRect(), k = 272 / box.width;
+    return {x: (e.clientX - box.left - box.width / 2) * k, y: (e.clientY - box.top - box.height / 2) * k};
+  }
+  const angle = p => Math.atan2(p.x, -p.y) * 180 / Math.PI;
+  const place = name => {
+    const a = now(name) % 60 * Math.PI / 30;
+    return {x: RADIUS * Math.sin(a), y: -RADIUS * Math.cos(a)};
+  };
+  const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  const paired = () => gap(place('start'), place('end')) < 16;
+  function pick(p) {
+    const a = gap(p, place('start')), b = gap(p, place('end'));
+    if (Math.min(a, b) > 30) return null;
+    return paired() ? active : a < b ? 'start' : 'end';
+  }
+  disc.addEventListener('pointerdown', e => {
+    if (!valid || sent || full || drag || spin || e.button !== 0) return;
+    const p = point(e), name = pick(p);
+    if (!name) return;
+    e.preventDefault();
+    if (document.activeElement) document.activeElement.blur();
+    disc.setPointerCapture(e.pointerId);
+    spin = {id: e.pointerId, name, last: angle(p), want: now(name), from: now(name), pair: paired()};
+    move(name, now(name));
   });
+  disc.addEventListener('pointermove', e => {
+    if (!spin || spin.id !== e.pointerId) return;
+    const p = point(e), {name} = spin;
+    if (Math.hypot(p.x, p.y) < 20) return;      // near the middle the direction means nothing
+    const a = angle(p), before = now(name);
+    spin.want += ((a - spin.last + 540) % 360 - 180) / 6;
+    spin.last = a;
+    move(name, spin.want);
+    const over = spin.want - now(name);
+    if (Math.abs(over) > 60) spin.want -= Math.sign(over) * 60;     // turned far past the limit: no need to unwind it all
+    if (now(name) !== before) tick();
+    if (Math.abs(over) > 1 && end - start === MIN) { note = text.near; draw(); }
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) disc.addEventListener(type, e => {
+    if (!spin || spin.id !== e.pointerId) return;
+    const {name, from, pair} = spin;
+    spin = null;
+    if (type === 'pointerup' && pair && now(name) === from) { active = name === 'start' ? 'end' : 'start'; draw(); }
+  });
+  for (const name of ['start', 'end']) knobs[name].addEventListener('keydown', e => {
+    const step = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -60, PageUp: 60}[e.key];
+    if (step) { e.preventDefault(); move(name, now(name) + step); if (document.activeElement !== knobs[name]) knobs[name].focus(); }
+  });
+  for (let i = 0; i < 60; i++) {
+    const big = i % 15 === 0, el = document.createElementNS('http://www.w3.org/2000/svg', big ? 'text' : 'path');
+    if (big) {
+      el.setAttribute('x', 119 * Math.sin(i * Math.PI / 30));
+      el.setAttribute('y', 6 - 119 * Math.cos(i * Math.PI / 30));
+      el.textContent = i;
+    } else {
+      if (i % 5 === 0) el.setAttribute('class', 'five');
+      el.setAttribute('d', i % 5 ? 'M0-118V-123' : 'M0-116V-126');
+      el.setAttribute('transform', 'rotate(' + i * 6 + ')');
+    }
+    get('marks').appendChild(el);
+  }
+
   get('full').addEventListener('click', () => { full = !full; note = ''; draw(); });
-  get('reset').addEventListener('click', () => { full = false; start = 0; end = duration; note = ''; draw(); });
   get('convert').addEventListener('click', () => {
-    if (!valid || !inside || sent || drag) return;
+    if (!valid || !inside || sent || drag || spin) return;
     try {
       app.sendData('v1:' + code + (full ? ':full' : ':trim:' + start + ':' + end));
       sent = true;
@@ -141,19 +227,85 @@ const TEXTS = {
     draw();
   });
 
+  // The sky behind the disc: stars at night, clouds by day. Drawn once, not on every turn.
+  let wide = 0, tall = 0;
+  function paint() {
+    const sky = get('sky'), c = sky.getContext('2d'), dark = document.documentElement.classList.contains('dark');
+    if (!c) return;
+    const w = innerWidth, scale = Math.min(window.devicePixelRatio || 1, 2);
+    tall = w === wide ? Math.max(tall, innerHeight) : innerHeight;      // the keyboard must not move the sky
+    wide = w;
+    const h = tall;
+    sky.width = w * scale;
+    sky.height = h * scale;
+    sky.style.height = h + 'px';
+    c.scale(scale, scale);
+    let seed = 7;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const blob = (x, y, r, color, flat) => {
+      c.save();
+      c.translate(x, y);
+      c.scale(1, flat);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+      g.addColorStop(0, 'rgba(' + color[0] + ')');
+      g.addColorStop(.5, 'rgba(' + color[1] + ')');
+      g.addColorStop(1, 'rgba(' + color[2] + ')');
+      c.fillStyle = g;
+      c.fillRect(-r, -r, 2 * r, 2 * r);
+      c.restore();
+    };
+    const back = c.createLinearGradient(0, 0, 0, h);
+    back.addColorStop(0, dark ? '#070a16' : '#a9d3f5');
+    back.addColorStop(1, dark ? '#151b33' : '#eaf5fd');
+    c.fillStyle = back;
+    c.fillRect(0, 0, w, h);
+    const top = get('panel').getBoundingClientRect().bottom + scrollY;
+    if (dark) {
+      const haze = ['58,47,107,.6', '58,47,107,.3', '58,47,107,0'];
+      blob(w * .9, top + (h - top) * .2, w * .6, haze, .8);
+      blob(w * .1, top + (h - top) * .8, w * .7, haze, .7);
+      const line = get('status').getBoundingClientRect();
+      for (let i = Math.round(w * (h - top) / 1900); i > 0; i--) {
+        const x = random() * w, y = top + 6 + random() * (h - top - 6), r = .4 + random() * .8, light = .35 + random() * .65, big = random() < .07;
+        if (y > line.top + scrollY - 4 && y < line.bottom + scrollY + 4) continue;      // the hint stays clean
+        if (big) blob(x, y, 8, ['200,215,255,.55', '200,215,255,.12', '200,215,255,0'], 1);
+        c.fillStyle = 'rgba(255,255,255,' + (big ? 1 : light) + ')';
+        c.beginPath();
+        c.arc(x, y, big ? 1.5 : r, 0, 7);
+        c.fill();
+      }
+    } else {
+      const white = ['255,255,255,.95', '255,255,255,.7', '255,255,255,0'];
+      for (const [x, y, size] of [[.08, .1, 1], [.95, .2, 1.1], [.02, .5, .9], [.98, .62, .8], [.25, .84, 1.2], [.85, .95, 1.1]]) {
+        const s = size * Math.min(w, 480) / 375;
+        for (const [dx, dy, r] of [[-44, 8, 30], [-18, -6, 40], [16, -12, 44], [46, 6, 32], [0, 12, 48]])
+          blob(x * w + dx * s, top + y * (h - top) + dy * s, r * s, white, .75);
+      }
+    }
+  }
+  window.addEventListener('resize', paint);
+
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.title = text.title;
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = text[el.dataset.t];
-  ui.left.setAttribute('aria-label', text.start);
-  ui.right.setAttribute('aria-label', text.end);
-  for (const b of get('steps').children)
-    if (Math.abs(b.dataset.step) === 60) b.textContent = (b.dataset.step < 0 ? '−' : '+') + '1 ' + text.minute;
+  for (const el of [ui.left, knobs.start]) el.setAttribute('aria-label', text.start);
+  for (const el of [ui.right, knobs.end]) el.setAttribute('aria-label', text.end);
 
   if (inside) {
     app.ready();
     app.expand();
     if (app.disableVerticalSwipes) app.disableVerticalSwipes();
+    const theme = () => {
+      const dark = app.colorScheme === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      if (app.isVersionAtLeast('6.1')) app.setBackgroundColor(dark ? '#151b33' : '#eaf5fd');
+      if (app.isVersionAtLeast('6.9')) app.setHeaderColor(dark ? '#070a16' : '#a9d3f5');
+      paint();
+    };
+    theme();
+    app.onEvent('themeChanged', theme);
   }
   draw();
+  paint();
 })();
