@@ -7,8 +7,8 @@ const TEXTS = {
     people: 'People', legend: '7 days / in all', nobody: 'Nobody yet. Add the first number below.', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
     add: 'Add a number', name: 'Name or note', withLink: 'Also make a personal link', addButton: 'Add to the list',
     saveNote: 'Change the name', link: 'Make a personal link', remove: 'Remove', undo: 'Undo', free: 'Unblock',
-    black: 'Blacklist', tried: 'Who tried without access', empty: 'Empty.', times: '{n} times', hidden: 'Not shown here: {n}. See /users.',
-    willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
+    black: 'Blacklist', tried: 'Who tried without access', empty: 'Empty.', times: '{n} times',
+    more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
     leave: 'Close without applying the changes?', send: 'Apply changes: {n}', none: 'No changes yet', badNumber: 'This does not look like a phone number.', twice: 'This number is already on the list.', many: 'Up to {n} changes at a time. Apply these first.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
     badLink: 'Nothing to show. Open this page with the button in the bot.', outside: 'Open this page with the button in the bot: it cannot send from here.'},
@@ -17,8 +17,8 @@ const TEXTS = {
     people: 'Люди', legend: '7 дней / всего', nobody: 'Пока никого. Добавьте первый номер ниже.', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
     add: 'Добавить номер', name: 'Имя или заметка', withLink: 'Сразу сделать личную ссылку', addButton: 'Добавить в список',
     saveNote: 'Изменить имя', link: 'Сделать личную ссылку', remove: 'Убрать', undo: 'Отменить', free: 'Разблокировать',
-    black: 'Чёрный список', tried: 'Кто пробовал без доступа', empty: 'Пусто.', times: 'раз: {n}', hidden: 'Здесь не показано: {n}. Смотрите /users.',
-    willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
+    black: 'Чёрный список', tried: 'Кто пробовал без доступа', empty: 'Пусто.', times: 'раз: {n}',
+    more: 'Следующие строки', first: 'К первым строкам', rows: 'Строки {a}–{b} из {z}', cancelLink: 'Отменить ссылку', linked: 'есть ссылка', willUnlink: 'ссылка будет отменена', willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
     leave: 'Закрыть, не применяя изменения?', send: 'Применить изменения: {n}', none: 'Изменений пока нет', badNumber: 'Это не похоже на номер телефона.', twice: 'Этот номер уже в списке.', many: 'За один раз до {n} изменений. Сначала примените эти.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
     badLink: 'Показать нечего. Откройте страницу кнопкой в боте.', outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.'},
@@ -27,8 +27,8 @@ const TEXTS = {
     people: 'אנשים', legend: '7 ימים / סך הכול', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון למטה.', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
     add: 'הוספת מספר', name: 'שם או הערה', withLink: 'ליצור גם קישור אישי', addButton: 'הוספה לרשימה',
     saveNote: 'שינוי השם', link: 'יצירת קישור אישי', remove: 'הסרה', undo: 'ביטול', free: 'שחרור מחסימה',
-    black: 'רשימה שחורה', tried: 'מי ניסה בלי גישה', empty: 'ריק.', times: '{n} פעמים', hidden: 'לא מוצגים כאן: {n}. ראו /users.',
-    willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
+    black: 'רשימה שחורה', tried: 'מי ניסה בלי גישה', empty: 'ריק.', times: '{n} פעמים',
+    more: 'השורות הבאות', first: 'חזרה לשורות הראשונות', rows: 'שורות {a}–{b} מתוך {z}', cancelLink: 'ביטול הקישור', linked: 'יש קישור', willUnlink: 'הקישור יבוטל', willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
     leave: 'לסגור בלי להחיל את השינויים?', send: 'החלת שינויים: {n}', none: 'אין עדיין שינויים', badNumber: 'זה לא נראה כמו מספר טלפון.', twice: 'המספר כבר ברשימה.', many: 'עד {n} שינויים בבת אחת. החילו קודם את אלה.',
     sent: 'נשלח לבוט.', failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.',
     badLink: 'אין מה להציג. פתחו את הדף מהכפתור בבוט.', outside: 'פתחו את הדף מהכפתור בבוט: מכאן אי אפשר לשלוח.'},
@@ -59,6 +59,11 @@ const TEXTS = {
       const bytes = Uint8Array.from(atob(packed[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
       const plain = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
       const d = JSON.parse(await new Response(plain).text());
+      if (!d.k) {       // the bot before paging
+        const sum = (i, own) => d.p.reduce((n, p) => n + p[i], own), rows = d.p.length + d.x.length + d.q.length;
+        Object.assign(d, {k: [d.p.length, d.p.filter(p => p[2]).length, d.x.length, d.q.length], w: [sum(3, d.a[0]), sum(4, d.a[1])],
+          b: Math.max(0, ...d.p.map(p => p[3])), o: 0, e: rows, z: rows, q: d.q.map(([name, nick, number, count, last]) => ['', name, nick, number, last, count, last])});
+      }
       return Array.isArray(d.p) && Array.isArray(d.x) && Array.isArray(d.q) && typeof d.n === 'string' ? d : null;
     } catch { return null; }
   }
@@ -70,7 +75,7 @@ const TEXTS = {
   get('name').placeholder = t('name');
 
   const data = await read();
-  const changes = {add: new Map(), note: new Map(), link: new Set(), del: new Set(), free: new Set()};
+  const changes = {add: new Map(), note: new Map(), link: new Set(), unlink: new Set(), del: new Set(), free: new Set()};
   let open = '', sent = false, note = '';
   const total = () => Object.values(changes).reduce((n, c) => n + c.size, 0);
 
@@ -88,12 +93,13 @@ const TEXTS = {
     draw();
   }
 
-  function person([number, name, joined, week, all, last], most) {
+  function person([number, name, joined, week, all, last, linked], most) {
     const gone = changes.del.has(number), marks = [];
     if (gone) marks.push(t('willRemove'));
     else {
       if (changes.note.has(number)) marks.push(t('willNote', {x: changes.note.get(number)}));
       if (changes.link.has(number)) marks.push(t('willLink'));
+      if (changes.unlink.has(number)) marks.push(t('willUnlink'));
     }
     const card = make('div', 'person' + (gone ? ' gone' : '') + (marks.length ? ' changed' : ''));
     const head = button('', () => { open = open === number ? '' : number; draw(); }, 'head');
@@ -101,7 +107,7 @@ const TEXTS = {
     const line = make('span', 'line'), who = make('b');
     who.append(make('i', 'dot' + (joined ? ' on' : '')), name ? apart(name) : phone(number));
     line.append(who, make('span', 'count', joined ? '\u2066' + week + ' / ' + all + '\u2069' : ''));
-    head.append(line, make('span', 'sub', (name ? phone(number) + ' · ' : '') + (!joined ? t('waiting') : last ? t('last', {d: day(last)}) : t('never'))));
+    head.append(line, make('span', 'sub', (name ? phone(number) + ' · ' : '') + (!joined ? t('waiting') + (linked ? ' · ' + t('linked') : '') : last ? t('last', {d: day(last)}) : t('never'))));
     if (joined) {
       const rail = make('span', 'rail'), fill = make('i');
       fill.style.width = (most ? 100 * week / most : 0) + '%';
@@ -125,23 +131,34 @@ const TEXTS = {
         }));
         if (!joined) {
           const on = changes.link.has(number);
-          const link = button(t(on ? 'undo' : 'link'), () => change(() => on ? changes.link.delete(number) : changes.link.add(number), !on));
+          const link = button(t(on ? 'undo' : 'link'), () => change(() => {
+            if (on) changes.link.delete(number);
+            else { changes.link.add(number); changes.unlink.delete(number); }
+          }, !on && !changes.unlink.has(number)));
           more.append(link);
+          if (linked) {
+            const off = changes.unlink.has(number);
+            more.append(button(t(off ? 'undo' : 'cancelLink'), () => change(() => {
+              if (off) changes.unlink.delete(number);
+              else { changes.unlink.add(number); changes.link.delete(number); }
+            }, !off && !changes.link.has(number))));
+          }
         }
         more.append(button(t('remove'), () => change(() => {
           changes.note.delete(number);
           changes.link.delete(number);
+          changes.unlink.delete(number);
           changes.del.add(number);
-        }, !changes.note.has(number) && !changes.link.has(number)), 'red'));
+        }, !changes.note.has(number) && !changes.link.has(number) && !changes.unlink.has(number)), 'red'));
       }
       card.append(more);
     }
     return card;
   }
 
-  const hidden = n => n ? [make('p', 'sub', t('hidden', {n}))] : [];
+  const when = s => new Date(s * 1000).toLocaleString(lang, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
   function draw() {
-    const most = Math.max(0, ...data.p.map(p => p[3]));
+    const most = data.b;
     const fresh = [...changes.add].map(([number, {name, link}]) => {
       const card = make('div', 'box changed'), row = make('div', 'line'), left = make('div');
       left.append(make('b', '', name || '\u2066' + number + '\u2069'), make('div', 'sub', name ? '\u2066' + number + '\u2069' : ''), make('span', 'mark', t(link ? 'willAddLink' : 'willAdd')));
@@ -152,39 +169,59 @@ const TEXTS = {
       return card;
     });
     const list = [...data.p.map(p => person(p, most)), ...fresh];
-    get('people').replaceChildren(...(list.length ? list : [make('p', 'box sub', t('nobody'))]), ...hidden(data.m.p));
-    const at = (name, nick, number) => [name && apart(name), nick && apart('@' + nick), number && phone(number)].filter(Boolean).join(' · ') || '?';
+    get('people').replaceChildren(...(list.length || data.k[0] ? list : [make('p', 'box sub', t('nobody'))]));
+    const at = (id, name, nick, number) => [name && apart(name), nick && apart('@' + nick), number && phone(number), id && '\u2066ID ' + id + '\u2069'].filter(Boolean).join(' · ') || '?';
     get('black').replaceChildren(...data.x.map(([id, name, nick, number, last]) => {
-      const row = make('div', 'row'), left = make('div', '', at(name, nick, number)), on = changes.free.has(id);
-      left.append(make('div', 'sub', last ? day(last) : ''));
+      const row = make('div', 'row'), left = make('div', '', at(id, name, nick, number)), on = changes.free.has(id);
+      left.append(make('div', 'sub', last ? when(last) : ''));
       if (on) left.append(make('span', 'mark', t('willFree')));
       row.append(left, button(t(on ? 'undo' : 'free'), () => change(() => on ? changes.free.delete(id) : changes.free.add(id), !on)));
       return row;
-    }), ...(data.x.length ? [] : [make('p', 'sub', t('empty'))]), ...hidden(data.m.x));
-    get('tried').replaceChildren(...data.q.map(([name, nick, number, count, last]) => {
-      const row = make('div', 'row'), left = make('div', '', at(name, nick, number));
-      left.append(make('div', 'sub', t('times', {n: count}) + ' · ' + day(last)));
+    }), ...(data.k[2] ? [] : [make('p', 'sub', t('empty'))]));
+    get('tried').replaceChildren(...data.q.map(([id, name, nick, number, last, count, first]) => {
+      const row = make('div', 'row'), left = make('div', '', at(id, name, nick, number));
+      left.append(make('div', 'sub', t('times', {n: count}) + ' · ' + (first < last ? when(first) + ' – ' : '') + when(last)));
       row.append(left);
       return row;
-    }), ...(data.q.length ? [] : [make('p', 'sub', t('empty'))]), ...hidden(data.m.q));
+    }), ...(data.k[3] ? [] : [make('p', 'sub', t('empty'))]));
     const n = total();
     get('send').textContent = n ? t('send', {n}) : t('none');
     get('send').disabled = !n || !inside || sent;
     get('status').textContent = sent ? t('sent') : note || (inside ? '' : t('outside'));
   }
 
+  // Close the page, telling the bot what to show next. Changes that were not applied are lost, so ask first.
+  function leave(next) {
+    if (sent || !inside) return;
+    const go = () => {
+      if (sent) return;
+      sent = true;
+      try { app.sendData('p1:' + data.n + ':' + next); } catch { app.close(); }
+    };
+    if (total() && app.isVersionAtLeast('6.2')) app.showConfirm(t('leave'), yes => { if (yes) go(); });
+    else go();
+  }
+
   function start() {
     const gb = mb => (mb / 1024).toLocaleString(lang, {maximumFractionDigits: 1});
-    const [used, limit] = data.c, people = data.p.filter(p => p[2]);
+    const [used, limit] = data.c, [people, joined, black, tried] = data.k;
     get('used').textContent = gb(used) + ' ' + t('gb');
     get('limit').textContent = t('of') + ' ' + gb(limit);
     get('part').setAttribute('stroke-dasharray', Math.min(1000, 1000 * used / limit) + ' 2000');
-    get('week').textContent = people.reduce((n, p) => n + p[3], data.a[0]);
-    get('all').textContent = people.reduce((n, p) => n + p[4], data.a[1]);
-    get('joined').textContent = '\u2066' + people.length + ' / ' + data.p.length + '\u2069';
+    get('week').textContent = data.w[0];
+    get('all').textContent = data.w[1];
+    get('joined').textContent = '\u2066' + joined + ' / ' + people + '\u2069';
     get('since').textContent = data.s ? t('since', {d: day(data.s), w: data.a[0], a: data.a[1]}) : t('notYet');
-    get('blackCount').textContent = data.x.length + data.m.x;
-    get('triedCount').textContent = data.q.length + data.m.q;
+    const part = (here, all) => here === all ? all : '\u2066' + here + ' / ' + all + '\u2069';
+    get('blackCount').textContent = part(data.x.length, black);
+    get('triedCount').textContent = part(data.q.length, tried);
+    // A long list does not fit in one address: the bot answers with a new button for the next rows.
+    if (data.o || data.e < data.z) {
+      get('rows').textContent = t('rows', {a: data.o + 1, b: data.e, z: data.z});
+      if (data.e < data.z) get('pages').append(button(t('more'), () => leave('from:' + data.e)));
+      if (data.o) get('pages').append(button(t('first'), () => leave('close')));
+      get('pages').hidden = false;
+    }
     get('add').addEventListener('submit', e => {
       e.preventDefault();
       const number = get('number').value.trim(), digits = number.replace(/\D/g, '');
@@ -201,7 +238,7 @@ const TEXTS = {
       if (sent || !total() || !inside) return;
       const rows = [...[...changes.add].map(([number, {name, link}]) => ['add', number, name, link]),
         ...[...changes.note].map(([number, name]) => ['note', number, name]),
-        ...['link', 'del', 'free'].flatMap(k => [...changes[k]].map(x => [k, x]))];
+        ...['link', 'unlink', 'del', 'free'].flatMap(k => [...changes[k]].map(x => [k, x]))];
       try {
         app.sendData('p1:' + data.n + ':' + JSON.stringify(rows));
         sent = true;
@@ -211,15 +248,7 @@ const TEXTS = {
     document.querySelector('main').hidden = document.querySelector('footer').hidden = false;
     // An arrow instead of the cross: after the cross Telegram does not bring the bot's buttons back.
     if (inside && app.isVersionAtLeast('6.1')) {
-      const leave = () => {
-        if (sent) return;
-        sent = true;
-        try { app.sendData('p1:' + data.n + ':close'); } catch { app.close(); }
-      };
-      app.BackButton.onClick(() => {
-        if (total() && app.isVersionAtLeast('6.2')) app.showConfirm(t('leave'), yes => { if (yes) leave(); });
-        else leave();
-      });
+      app.BackButton.onClick(() => leave('close'));
       app.BackButton.show();
     }
     draw();

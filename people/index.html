@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>People</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -39,10 +39,11 @@
   </form>
   <details class="box"><summary><span data-t="black"></span> <b id="blackCount"></b></summary><div id="black"></div></details>
   <details class="box"><summary><span data-t="tried"></span> <b id="triedCount"></b></summary><div id="tried"></div></details>
+  <div id="pages" class="box" hidden><span id="rows" class="sub"></span></div>
 </main>
 <p id="status" role="status"></p>
 <footer hidden><button id="send"></button></footer>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
