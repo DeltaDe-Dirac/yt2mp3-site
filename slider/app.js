@@ -174,7 +174,8 @@ const TEXTS = {
     return last + way - ROUND * Math.round(way / ROUND);
   };
   // In fine mode a second takes this much of the finger's way
-  const SECOND = Math.max(8, 1.5 * LENGTH / duration), HOLD = 450;
+  const HOLD = 2000;      // how long a finger rests on a circle before it goes second by second, in ms
+  const SECOND = Math.max(8, 1.5 * LENGTH / duration);
   const place = name => {
     const a = (1.5 * now(name) / duration - .25) * Math.PI;
     return {x: -RADIUS * Math.cos(a), y: -RADIUS * Math.sin(a)};
