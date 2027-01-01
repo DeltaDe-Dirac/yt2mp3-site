@@ -28,6 +28,14 @@ dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 #tabs [aria-selected=true]{color:var(--text);background:var(--field);border-color:var(--mark)}
 #tabs [aria-selected=true] b{color:var(--mark)}
 h3{margin:0 0 8px;font-size:16px}
+body.plus{padding-bottom:172px}
+#plus{position:fixed;right:16px;bottom:90px;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin:0;padding:0 0 4px;border-color:var(--mark);border-radius:50%;font-size:34px;line-height:1;color:var(--on);background:var(--go);filter:var(--halo)}
+#adding{top:12px;bottom:auto;width:min(448px,calc(100% - 32px));max-height:calc(100dvh - 24px);margin:0 auto;padding:16px;overflow:auto;border:1px solid var(--track);border-radius:16px;color:var(--text);background:var(--hole)}
+#adding::backdrop{background:#000a}
+#adding h3{margin-inline-end:44px;font-size:18px;line-height:36px}
+#shut{position:absolute;top:10px;inset-inline-end:10px;width:44px;min-height:44px;margin:0;padding:0;border:0;font-size:26px;line-height:1;background:none}
+#wrong{margin:8px 0 0;font-size:14px;color:var(--five)}
+#wrong:empty{display:none}
 .sheet{padding:0;overflow:hidden}
 table{width:100%;border-collapse:collapse}
 th{padding:10px 6px;white-space:nowrap;font-size:12px;font-weight:600;text-align:center;color:var(--label);background:var(--hole)}
@@ -42,7 +50,9 @@ td .sub{display:block;overflow-wrap:anywhere}
 .act button{min-height:38px;margin:0;padding:4px 10px;font-size:13px}
 .person .line{cursor:pointer}
 .person .line td:first-child{padding:0}
-.person .line+tr td{padding:0;border:0}
+.bin{width:1%}
+.bin button{display:grid;place-items:center;width:44px;min-height:44px;margin:0;padding:0}
+.bin svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .head{min-height:0;margin:0;padding:10px 6px;padding-inline-start:14px;border:0;border-radius:0;text-align:start;background:none}
 .sub{font-size:13px;color:var(--label)}
 .count{white-space:nowrap;font-weight:700;color:var(--num);font-variant-numeric:tabular-nums}
@@ -50,8 +60,19 @@ td .sub{display:block;overflow-wrap:anywhere}
 .rail i{display:block;height:100%;border-radius:2px;background:var(--mark)}
 .dot{display:inline-block;width:10px;height:10px;margin-inline-end:8px;border:2px solid var(--mark);border-radius:50%}
 .dot.on{background:var(--mark)}
-.more{padding:0 14px 12px}
-.gone .head b{text-decoration:line-through;opacity:.6}
+.back{width:auto;margin:0 0 10px;background:var(--panel)}
+.back::before{content:"‹";margin-inline-end:8px;font-size:20px;line-height:1}
+.whole .sub{display:block}
+.whole b{font-size:18px;overflow-wrap:anywhere}
+#person dl{margin-top:8px}
+.day{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-size:13px;color:var(--label)}
+.day:first-child{margin-top:2px}
+.day::before,.day::after{content:"";flex:1;height:1px;background:var(--track)}
+.video{display:block;margin-top:10px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.video .sub{display:block;color:var(--mark)}
+.made{display:grid;grid-template-columns:5.6em 1fr auto;gap:4px 10px;align-items:baseline;padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.kind{color:var(--num)}
+.gone .head b,.gone .whole b{text-decoration:line-through;opacity:.6}
 .changed{outline:2px solid var(--mark);outline-offset:-2px}
 .mark{display:block;margin-top:4px;font-size:13px;color:var(--mark)}
 .gone .mark,.red{color:var(--five)!important}

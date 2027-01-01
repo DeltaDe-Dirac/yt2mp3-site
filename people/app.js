@@ -6,33 +6,36 @@
 const TEXTS = {
   en: {title: 'People', space: 'Storage', of: 'of', gb: 'GB', week: 'MP3 in 7 days', all: 'MP3 in all', joined: 'Joined',
     since: 'Counting since {d}. Your own downloads are included: {w} in 7 days, {a} in all.', notYet: 'Counting starts with the next MP3.',
-    people: 'People', nobody: 'Nobody yet. Add the first number above.', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
+    people: 'People', nobody: 'Nobody yet. Add the first number with the plus.', shut: 'Close', you: 'You, the admin', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
     add: 'Add a number', name: 'Name or note', withLink: 'Also make a personal link', addButton: 'Add to the list',
     saveNote: 'Change the name', link: 'Make a personal link', remove: 'Remove', undo: 'Undo', free: 'Unblock',
     black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
     more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
+    back: 'Back to the lists', earlier: 'Earlier', newest: 'To the latest', whole: 'Full track', piece: 'Part', noDate: 'Date unknown', trash: 'Remove {x}', keep: 'Keep {x}',
     leave: 'Close without applying the changes?', send: 'Apply changes: {n}', none: 'No changes yet', badNumber: 'This does not look like a phone number.', twice: 'This number is already on the list.', many: 'Up to {n} changes at a time. Apply these first.',
     full: 'These do not all fit in one go. Apply the earlier changes first, then add this one.', long: 'This name is too long. Make it shorter.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
     badLink: 'Nothing to show. Open this page with the button in the bot.', outside: 'Open this page with the button in the bot: it cannot send from here.'},
   ru: {title: 'Люди', space: 'Память', of: 'из', gb: 'ГБ', week: 'MP3 за 7 дней', all: 'MP3 всего', joined: 'Вошли',
     since: 'Считаю с {d}. Ваши загрузки тоже входят: {w} за 7 дней, {a} всего.', notYet: 'Счёт начнётся со следующего MP3.',
-    people: 'Люди', nobody: 'Пока никого. Добавьте первый номер выше.', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
+    people: 'Люди', nobody: 'Пока никого. Добавьте первый номер плюсом.', shut: 'Закрыть', you: 'Вы, администратор', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
     add: 'Добавить номер', name: 'Имя или заметка', withLink: 'Сразу сделать личную ссылку', addButton: 'Добавить в список',
     saveNote: 'Изменить имя', link: 'Сделать личную ссылку', remove: 'Убрать', undo: 'Отменить', free: 'Разблокировать',
     black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
     more: 'Следующие строки', first: 'К первым строкам', rows: 'Строки {a}–{b} из {z}', cancelLink: 'Отменить ссылку', linked: 'есть ссылка', willUnlink: 'ссылка будет отменена', willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
+    back: 'Назад к спискам', earlier: 'Раньше', newest: 'К последним', whole: 'Полный трек', piece: 'Часть', noDate: 'Дата неизвестна', trash: 'Убрать: {x}', keep: 'Оставить: {x}',
     leave: 'Закрыть, не применяя изменения?', send: 'Применить изменения: {n}', none: 'Изменений пока нет', badNumber: 'Это не похоже на номер телефона.', twice: 'Этот номер уже в списке.', many: 'За один раз до {n} изменений. Сначала примените эти.',
     full: 'Это уже не помещается вместе с остальными. Сначала примените прежние изменения, потом добавьте это.', long: 'Имя слишком длинное. Сократите его.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
     badLink: 'Показать нечего. Откройте страницу кнопкой в боте.', outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.'},
   he: {title: 'אנשים', space: 'אחסון', of: 'מתוך', gb: 'GB', week: 'MP3 ב-7 ימים', all: 'MP3 בסך הכול', joined: 'הצטרפו',
     since: 'הספירה מאז {d}. גם ההורדות שלכם כלולות: {w} ב-7 ימים, {a} בסך הכול.', notYet: 'הספירה תתחיל ב-MP3 הבא.',
-    people: 'אנשים', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון למעלה.', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
+    people: 'אנשים', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון בכפתור הפלוס.', shut: 'סגירה', you: 'אתם, המנהל', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
     add: 'הוספת מספר', name: 'שם או הערה', withLink: 'ליצור גם קישור אישי', addButton: 'הוספה לרשימה',
     saveNote: 'שינוי השם', link: 'יצירת קישור אישי', remove: 'הסרה', undo: 'ביטול', free: 'שחרור מחסימה',
     black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
     more: 'השורות הבאות', first: 'חזרה לשורות הראשונות', rows: 'שורות {a}–{b} מתוך {z}', cancelLink: 'ביטול הקישור', linked: 'יש קישור', willUnlink: 'הקישור יבוטל', willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
+    back: 'חזרה לרשימות', earlier: 'מוקדם יותר', newest: 'אל האחרונות', whole: 'הקובץ המלא', piece: 'קטע', noDate: 'תאריך לא ידוע', trash: 'הסרה: {x}', keep: 'להשאיר: {x}',
     leave: 'לסגור בלי להחיל את השינויים?', send: 'החלת שינויים: {n}', none: 'אין עדיין שינויים', badNumber: 'זה לא נראה כמו מספר טלפון.', twice: 'המספר כבר ברשימה.', many: 'עד {n} שינויים בבת אחת. החילו קודם את אלה.',
     full: 'זה כבר לא נכנס יחד עם השאר. החילו קודם את השינויים הקודמים ואז הוסיפו את זה.', long: 'השם ארוך מדי. קצרו אותו.',
     sent: 'נשלח לבוט.', failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.',
@@ -111,7 +114,7 @@ const TEXTS = {
 
   // The same packing is read by the bot, panel.py. Latin, Russian and Hebrew letters take one byte each.
   const LETTERS = [...Array(64).keys()].map(i => String.fromCharCode(0x410 + i)).join('') + 'Ёё' + [...Array(27).keys()].map(i => String.fromCharCode(0x5D0 + i)).join('');
-  const KINDS = {add: 1, note: 2, del: 3, link: 4, unlink: 5, free: 6, turn: 7};
+  const KINDS = {add: 1, note: 2, del: 3, link: 4, unlink: 5, free: 6, turn: 7, past: 8};
   function pack(rows) {
     const out = [];
     const number = (x, n) => { for (let i = n - 1; i >= 0; i--) out.push(Number(BigInt(x) >> BigInt(8 * i) & 255n)); };
@@ -133,6 +136,7 @@ const TEXTS = {
       else {
         out.push(KINDS[kind]);
         if (kind === 'turn') { out.push('pxq'.indexOf(x)); number(name, 2); }
+        else if (kind === 'past') { number(x, 5); number(name, 5); }
         else number(x, 5);
       }
     }
@@ -150,84 +154,174 @@ const TEXTS = {
   }
   const clean = name => name.replace(/\p{C}/gu, '').trim();       // the bot drops invisible characters too
 
-  function person([number, name, joined, week, all, last, linked], most) {
-    const gone = changes.del.has(number), marks = [];
-    if (gone) marks.push(t('willRemove'));
-    else {
-      if (changes.note.has(number)) marks.push(t('willNote', {x: changes.note.get(number)}));
-      if (changes.link.has(number)) marks.push(t('willLink'));
-      if (changes.unlink.has(number)) marks.push(t('willUnlink'));
-    }
-    const card = make('tbody', 'person' + (gone ? ' gone' : '') + (marks.length ? ' changed' : '')), row = make('tr', 'line');
-    const toggle = () => { open = open === number ? '' : number; draw(); };
-    const head = button('', toggle, 'head');
-    head.setAttribute('aria-expanded', String(open === number));
+  // What the page has already shown of everybody's conversions stays in this phone's browser storage, so the bot sends only what is missing.
+  // {number: [[key, video, title, length, from, to, key of the next older one or 0], …]}, newest first. The key is the time in seconds;
+  // conversions made before the bot kept the time have small keys. Without storage the page shows only what came in the address.
+  const DATED = 1e9, KEPT = 2000, STORE = 'yt2mp3-history:' + bot.toLowerCase();
+  let past = {};
+  function keep() {
+    try { localStorage.setItem(STORE, JSON.stringify(past)); } catch { /* full or switched off */ }
+  }
+  function remember() {
+    if (!Array.isArray(data.h)) return;
+    try { past = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { past = {}; }
+    if (typeof past !== 'object' || Array.isArray(past)) past = {};
+    if (data.p.length >= data.k[0]) for (const number of Object.keys(past)) if (!data.p.some(p => p[0] === number)) delete past[number];
+    data.p.forEach(([number], i) => {
+      const [top, groups, next] = data.h[i] || [0, [], 0], fresh = [], before = data.f && data.f[0] === number ? data.f[1] : 0;
+      for (const [video, title, length, ...rows] of groups) {
+        if (!/^[\w-]{11}$/.test(video)) continue;
+        for (const [from, to, ago] of rows) fresh.push([ago < 0 ? -ago : data.t - ago, video, String(title), length, from, to, 0]);
+      }
+      fresh.forEach((x, n) => { x[6] = n + 1 < fresh.length ? fresh[n + 1][0] : next; });
+      const all = new Map((Array.isArray(past[number]) ? past[number] : []).filter(x => x[0] <= top).map(x => [x[0], x]));
+      if (before && all.has(before)) all.get(before)[6] = fresh.length ? fresh[0][0] : next;
+      for (const x of fresh) all.set(x[0], x);
+      past[number] = [...all.values()].sort((x, y) => y[0] - x[0]).slice(0, KEPT);
+      if (!past[number].length) delete past[number];
+    });
+    keep();
+  }
+  const clock = (s, long) => [...(long ? [Math.floor(s / 3600)] : []), Math.floor(s / 60) % (long ? 60 : 1e9), s % 60].map(x => String(x).padStart(2, '0')).join(':');
+  const fullDay = s => new Date(s * 1000).toLocaleDateString(lang, {day: 'numeric', month: 'long', year: 'numeric'});
+
+  function history(number, i) {
+    const box = make('div', 'box'), list = past[number] || [], top = data.h[i] ? data.h[i][0] : 0;
+    const ask = (text, key) => button(t(text), () => leave('', [['past', number, key]]), 'ask');
+    if (!top) box.append(make('p', 'sub none', t('never')));
+    if (top && (!list.length || list[0][0] !== top)) box.append(ask(list.length ? 'newest' : 'earlier', 0));
+    let shownDay = '', shownVideo = '';
+    list.forEach(([key, video, title, length, from, to, next], n) => {
+      const date = key >= DATED ? fullDay(key) : t('noDate');
+      if (date !== shownDay) { box.append(make('h4', 'day', date)); shownVideo = ''; }
+      shownDay = date;
+      if (video !== shownVideo) {
+        const url = 'https://youtu.be/' + video, link = make('a', 'video');
+        link.href = url;
+        link.rel = 'noreferrer';
+        link.append(make('b', '', apart(title)), make('span', 'sub', '\u2066youtu.be/' + video + '\u2069'));
+        link.addEventListener('click', e => { if (inside) { e.preventDefault(); app.openLink(url); } });       // the page stays open
+        box.append(link);
+      }
+      shownVideo = video;
+      const row = make('div', 'made'), long = length >= 3600;
+      row.append(make('span', 'kind', t(from === 0 && to === length ? 'whole' : 'piece')),
+        make('span', 'span', '\u2066' + clock(from, long) + '–' + clock(to, long) + ' (' + clock(to - from, long) + ')\u2069'),
+        make('span', 'sub', key >= DATED ? hour(key) : ''));
+      box.append(row);
+      if (next > (n + 1 < list.length ? list[n + 1][0] : 0)) { box.append(ask('earlier', key)); shownVideo = ''; }     // the bot has more in between
+    });
+    return box;
+  }
+
+  const ICONS = {trash: 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5', undo: 'M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3'};
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    path.setAttribute('d', ICONS[name]);
+    svg.append(path);
+    return svg;
+  }
+  const remove = number => change(() => {
+    changes.note.delete(number);
+    changes.link.delete(number);
+    changes.unlink.delete(number);
+    changes.del.add(number);
+  }, !changes.note.has(number) && !changes.link.has(number) && !changes.unlink.has(number));
+
+  function marks(number) {
+    if (changes.del.has(number)) return [t('willRemove')];
+    return [changes.note.has(number) && t('willNote', {x: changes.note.get(number)}), changes.link.has(number) && t('willLink'),
+      changes.unlink.has(number) && t('willUnlink')].filter(Boolean);
+  }
+  function about([number, name, joined, , , last, linked, me]) {       // me: the admin, whose number here is the ID
     const who = make('b');
-    who.append(make('i', 'dot' + (joined ? ' on' : '')), name ? apart(name) : phone(number));
-    if (name) head.append(who, make('span', 'sub', phone(number)));
-    else head.append(who);
-    head.append(make('span', 'sub', !joined ? t('waiting') + (linked ? ' · ' + t('linked') : '') : last ? t('last', {d: day(last)}) : t('never')));
+    who.append(make('i', 'dot' + (joined ? ' on' : '')), me ? t('you') : name ? apart(name) : phone(number));
+    return [who, ...(name && !me ? [make('span', 'sub', phone(number))] : []),
+      make('span', 'sub', !joined ? t('waiting') + (linked ? ' · ' + t('linked') : '') : last ? t('last', {d: day(last)}) : t('never'))];
+  }
+
+  // One row of the list. The bin works right from it, the rest of the row opens the person's own page.
+  function person(p, most) {
+    const [number, name, joined, week, all, , , me] = p, gone = changes.del.has(number), said = marks(number);
+    const card = make('tbody', 'person' + (gone ? ' gone' : '') + (said.length ? ' changed' : '')), row = make('tr', 'line');
+    const head = button('', () => turn(number), 'head');
+    head.append(...about(p));
     if (joined) {
       const rail = make('span', 'rail'), fill = make('i');
       fill.style.width = (most ? 100 * week / most : 0) + '%';
       rail.append(fill);
       head.append(rail);
     }
-    for (const m of marks) head.append(make('span', 'mark', m));
-    const cell = make('td');
+    for (const m of said) head.append(make('span', 'mark', m));
+    const cell = make('td'), act = make('td', 'bin');
     cell.append(head);
-    row.append(cell, make('td', 'count', joined ? week : '–'), make('td', 'count', joined ? all : '–'));
-    row.addEventListener('click', e => { if (!head.contains(e.target)) toggle(); });      // the numbers open the row too
+    const bin = button('', () => gone ? change(() => changes.del.delete(number), false) : remove(number), gone ? '' : 'red');
+    bin.append(icon(gone ? 'undo' : 'trash'));
+    bin.setAttribute('aria-label', t(gone ? 'keep' : 'trash', {x: name || '+' + number}));
+    if (!me) act.append(bin);       // the admin cannot be removed
+    row.append(cell, make('td', 'count', joined ? week : '–'), make('td', 'count', joined ? all : '–'), act);
+    row.addEventListener('click', e => { if (!head.contains(e.target) && !act.contains(e.target)) turn(number); });      // the numbers open the page too
     card.append(row);
-    if (open === number) {
-      const more = make('div', 'more');
-      if (gone) more.append(button(t('undo'), () => change(() => changes.del.delete(number), false)));
-      else {
-        const field = make('input');
-        field.maxLength = 64;
-        field.placeholder = t('name');
-        field.setAttribute('aria-label', t('name'));
-        field.value = changes.note.get(number) || '';
-        if (!joined) more.append(field, button(t('saveNote'), () => {
-          const value = clean(field.value);
-          change(() => value ? changes.note.set(number, value) : changes.note.delete(number), Boolean(value) && !changes.note.has(number));
-        }));
-        if (!joined) {
-          const on = changes.link.has(number);
-          const link = button(t(on ? 'undo' : 'link'), () => change(() => {
-            if (on) changes.link.delete(number);
-            else { changes.link.add(number); changes.unlink.delete(number); }
-          }, !on && !changes.unlink.has(number)));
-          more.append(link);
-          if (linked) {
-            const off = changes.unlink.has(number);
-            more.append(button(t(off ? 'undo' : 'cancelLink'), () => change(() => {
-              if (off) changes.unlink.delete(number);
-              else { changes.unlink.add(number); changes.link.delete(number); }
-            }, !off && !changes.link.has(number))));
-          }
-        }
-        more.append(button(t('remove'), () => change(() => {
-          changes.note.delete(number);
-          changes.link.delete(number);
-          changes.unlink.delete(number);
-          changes.del.add(number);
-        }, !changes.note.has(number) && !changes.link.has(number) && !changes.unlink.has(number)), 'red'));
-      }
-      const wide = make('td'), under = make('tr');
-      wide.colSpan = 3;
-      wide.append(more);
-      under.append(wide);
-      card.append(under);
-    }
     return card;
+  }
+
+  // The person's own page: who it is, what can be changed and the conversions by days.
+  function personPage(p) {
+    const [number, , joined, week, all, , linked] = p, gone = changes.del.has(number), said = marks(number);
+    const top = make('div', 'box' + (gone ? ' gone' : '') + (said.length ? ' changed' : '')), head = make('div', 'whole');
+    head.append(...about(p), ...said.map(m => make('span', 'mark', m)));
+    top.append(head);
+    if (joined) {
+      const sums = make('dl');
+      for (const [key, n] of [['week', week], ['all', all]]) {
+        const one = make('div');
+        one.append(make('dt', '', t(key)), make('dd', '', n));
+        sums.append(one);
+      }
+      top.append(sums);
+    } else if (!gone) {
+      const field = make('input');
+      field.maxLength = 64;
+      field.placeholder = t('name');
+      field.setAttribute('aria-label', t('name'));
+      field.value = changes.note.get(number) || '';
+      const on = changes.link.has(number), off = changes.unlink.has(number);
+      top.append(field, button(t('saveNote'), () => {
+        const value = clean(field.value);
+        change(() => value ? changes.note.set(number, value) : changes.note.delete(number), Boolean(value) && !changes.note.has(number));
+      }), button(t(on ? 'undo' : 'link'), () => change(() => {
+        if (on) changes.link.delete(number);
+        else { changes.link.add(number); changes.unlink.delete(number); }
+      }, !on && !changes.unlink.has(number))));
+      if (linked) top.append(button(t(off ? 'undo' : 'cancelLink'), () => change(() => {
+        if (off) changes.unlink.delete(number);
+        else { changes.unlink.add(number); changes.link.delete(number); }
+      }, !off && !changes.link.has(number))));
+    }
+    return [button(t('back'), () => turn(''), 'back'), top, ...(joined && Array.isArray(data.h) ? [history(number, data.p.indexOf(p))] : [])];
+  }
+  let listAt = 0;
+  function turn(number) {      // '' goes back to the lists, to the same place
+    if (number) listAt = scrollY;
+    open = number;
+    draw();
+    scrollTo(0, number ? 0 : listAt);
   }
 
   const hour = s => new Date(s * 1000).toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});
 
   // Three tabs, each with its own table. Changes wait in all of them until they are applied together.
-  const TABS = {p: [0, ['who', 'inWeek', 'inAll']], x: [2, ['who', 'lastOne', '']], q: [3, ['who', 'times', 'lastOne']]};
+  const TABS = {p: [0, ['who', 'inWeek', 'inAll', '']], x: [2, ['who', 'lastOne', '']], q: [3, ['who', 'times', 'lastOne']]};
+  let shown = 'p';
+  function plus() {      // adds a number, so it is only over the list of people
+    get('plus').hidden = shown !== 'p' || Boolean(open) || sent;
+    document.body.classList.toggle('plus', !get('plus').hidden);
+  }
   function show(tab) {
+    shown = tab;
+    plus();
     for (const k of Object.keys(TABS)) {
       get('tab-' + k).setAttribute('aria-selected', String(k === tab));
       get('tab-' + k).tabIndex = k === tab ? 0 : -1;
@@ -271,7 +365,7 @@ const TEXTS = {
     const fresh = [...changes.add].map(([number, {name, link}]) => line('changed', [
       ['', make('b', '', name ? apart(name) : '\u2066' + number + '\u2069'), make('span', 'sub', name ? '\u2066' + number + '\u2069' : ''), make('span', 'mark', t(link ? 'willAddLink' : 'willAdd'))],
       ['act', button(t('undo'), () => change(() => changes.add.delete(number), false))]]));
-    for (const body of fresh) body.querySelector('.act').colSpan = 2;
+    for (const body of fresh) body.querySelector('.act').colSpan = 3;
     const at = (id, name, nick, number) => {
       const rows = [name && apart(name), nick && apart('@' + nick), number && phone(number), '\u2066ID ' + id + '\u2069'].filter(Boolean);
       return [make('b', '', rows[0]), ...rows.slice(1).map(x => make('span', 'sub', x))];
@@ -293,11 +387,18 @@ const TEXTS = {
     fill('q', data.q.map(([id, name, nick, number, last, count, first]) => line('', [
       ['', ...at(id, name, nick, number), ...(first < last ? [make('span', 'sub', t('firstOne', {d: day(first)}))] : [])],
       ['count', count], ['date', day(last), make('span', 'sub', hour(last))]])), t('empty'));
+    const one = data.p.find(p => p[0] === open);
+    get('person').replaceChildren(...(one ? personPage(one) : []));
+    get('person').hidden = !one;
+    get('lists').hidden = Boolean(one);
     const n = total();
     guard();
     get('send').textContent = n ? t('send', {n}) : t('none');
     get('send').disabled = !n || !inside || sent;
-    get('status').textContent = sent ? t('sent') : note || (inside ? '' : t('outside'));
+    plus();
+    const adding = get('adding').open;
+    get('wrong').textContent = adding ? note : '';
+    get('status').textContent = sent ? t('sent') : !adding && note || (inside ? '' : t('outside'));
   }
 
   // The cross closes the page. Telegram asks first while there are changes that were not applied.
@@ -334,6 +435,8 @@ const TEXTS = {
     get('joined').textContent = '\u2066' + joined + ' / ' + people + '\u2069';
     get('since').textContent = data.s ? t('since', {d: day(data.s), w: data.a[0], a: data.a[1]}) : t('notYet');
     tabs();
+    remember();
+    if (data.f) open = data.f[0];       // the button came for this person's earlier conversions
     // The bot of the previous version pages all three lists together.
     if (typeof data.o === 'number' && (data.o || data.e < data.z)) {
       get('rows').textContent = t('rows', {a: data.o + 1, b: data.e, z: data.z});
@@ -341,22 +444,34 @@ const TEXTS = {
       if (data.o) get('pages').append(button(t('first'), () => leave('from:0')));
       get('pages').hidden = false;
     }
+    const adding = get('adding');
+    get('plus').setAttribute('aria-label', t('add'));
+    get('shut').setAttribute('aria-label', t('shut'));
+    get('plus').addEventListener('click', () => { note = ''; draw(); adding.showModal(); });
+    get('shut').addEventListener('click', () => adding.close());
+    adding.addEventListener('click', e => { if (e.target === adding) adding.close(); });      // a tap outside the window
+    adding.addEventListener('close', () => { note = ''; draw(); });
     get('add').addEventListener('submit', e => {
       e.preventDefault();
       const number = get('number').value.trim(), digits = number.replace(/\D/g, '');
       const same = n => n.replace(/\D/g, '').slice(-9) === digits.slice(-9);
       if (digits.length < 8 || digits.length > 17) { note = t('badNumber'); return draw(); }
-      if (data.p.some(p => same(p[0])) || [...changes.add.keys()].some(same)) { note = t('twice'); return draw(); }
+      if (data.p.some(p => !p[7] && same(p[0])) || [...changes.add.keys()].some(same)) { note = t('twice'); return draw(); }
       if (!change(() => changes.add.set(number, {name: clean(get('name').value), link: get('link').checked}))) return;
       get('number').value = get('name').value = '';
       get('number').blur();
+      adding.close();
     });
     get('send').addEventListener('click', () => {
       if (sent || !total() || !inside) return;
       const rows = list();
       sent = true;
       guard();
-      try { toBot(rows, JSON.stringify(rows)); } catch { sent = false; note = t('failed'); }
+      try {
+        toBot(rows, JSON.stringify(rows));
+        for (const number of changes.del) delete past[number];
+        if (changes.del.size) keep();
+      } catch { sent = false; note = t('failed'); }
       draw();
     });
     document.querySelector('main').hidden = document.querySelector('footer').hidden = false;

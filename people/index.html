@@ -7,11 +7,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>People</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main hidden>
+  <section id="person" hidden></section>
+  <div id="lists">
   <section id="top" class="box">
     <div id="gauge">
       <svg viewBox="-60 -60 120 120" aria-hidden="true">
@@ -34,13 +36,6 @@
     <button id="tab-q" type="button" role="tab" aria-controls="pane-q"><span data-t="tried"></span><b></b></button>
   </div>
   <section id="pane-p" class="pane" role="tabpanel" aria-labelledby="tab-p" hidden>
-    <form id="add" class="box">
-      <h3 data-t="add"></h3>
-      <input id="number" type="tel" dir="ltr" autocomplete="off" maxlength="40" placeholder="+972 50 123 4567">
-      <input id="name" autocomplete="off" maxlength="64">
-      <label class="check"><input id="link" type="checkbox" checked><span data-t="withLink"></span></label>
-      <button data-t="addButton"></button>
-    </form>
     <div class="box sheet"><table><thead></thead></table><p class="sub none"></p></div>
     <div class="box pager" hidden></div>
   </section>
@@ -53,10 +48,23 @@
     <div class="box pager" hidden></div>
   </section>
   <div id="pages" class="box" hidden><span id="rows" class="sub"></span></div>
+  </div>
 </main>
+<button id="plus" type="button" hidden>+</button>
+<dialog id="adding" aria-labelledby="adding-title">
+  <form id="add">
+    <h3 id="adding-title" data-t="add"></h3>
+    <input id="number" type="tel" dir="ltr" autocomplete="off" maxlength="40" placeholder="+972 50 123 4567">
+    <input id="name" autocomplete="off" maxlength="64">
+    <label class="check"><input id="link" type="checkbox" checked><span data-t="withLink"></span></label>
+    <button data-t="addButton"></button>
+    <p id="wrong" role="alert"></p>
+  </form>
+  <button id="shut" type="button">×</button>
+</dialog>
 <p id="status" role="status"></p>
 <footer hidden><button id="send"></button></footer>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
