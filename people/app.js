@@ -1,6 +1,8 @@
 'use strict';
 // The bot's people page. The list arrives in the address after #, which a browser does not send to any server.
-// Changes are collected here and go to the bot together through Telegram.WebApp.sendData; the bot checks all of them again.
+// Changes are collected here and go to the bot together; the bot checks all of them again. The button under the bot's message
+// cannot use Telegram.WebApp.sendData, so the page opens a link to the bot (b) with the changes packed inside.
+// Without b the page was opened by the previous bot, from a button under the message field, and sendData works.
 const TEXTS = {
   en: {title: 'People', space: 'Storage', of: 'of', gb: 'GB', week: 'MP3 in 7 days', all: 'MP3 in all', joined: 'Joined',
     since: 'Counting since {d}. Your own downloads are included: {w} in 7 days, {a} in all.', notYet: 'Counting starts with the next MP3.',
@@ -10,6 +12,7 @@ const TEXTS = {
     black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
     more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
     leave: 'Close without applying the changes?', send: 'Apply changes: {n}', none: 'No changes yet', badNumber: 'This does not look like a phone number.', twice: 'This number is already on the list.', many: 'Up to {n} changes at a time. Apply these first.',
+    full: 'These do not all fit in one go. Apply the earlier changes first, then add this one.', long: 'This name is too long. Make it shorter.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
     badLink: 'Nothing to show. Open this page with the button in the bot.', outside: 'Open this page with the button in the bot: it cannot send from here.'},
   ru: {title: 'Люди', space: 'Память', of: 'из', gb: 'ГБ', week: 'MP3 за 7 дней', all: 'MP3 всего', joined: 'Вошли',
@@ -20,6 +23,7 @@ const TEXTS = {
     black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
     more: 'Следующие строки', first: 'К первым строкам', rows: 'Строки {a}–{b} из {z}', cancelLink: 'Отменить ссылку', linked: 'есть ссылка', willUnlink: 'ссылка будет отменена', willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
     leave: 'Закрыть, не применяя изменения?', send: 'Применить изменения: {n}', none: 'Изменений пока нет', badNumber: 'Это не похоже на номер телефона.', twice: 'Этот номер уже в списке.', many: 'За один раз до {n} изменений. Сначала примените эти.',
+    full: 'Это уже не помещается вместе с остальными. Сначала примените прежние изменения, потом добавьте это.', long: 'Имя слишком длинное. Сократите его.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
     badLink: 'Показать нечего. Откройте страницу кнопкой в боте.', outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.'},
   he: {title: 'אנשים', space: 'אחסון', of: 'מתוך', gb: 'GB', week: 'MP3 ב-7 ימים', all: 'MP3 בסך הכול', joined: 'הצטרפו',
@@ -30,11 +34,13 @@ const TEXTS = {
     black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
     more: 'השורות הבאות', first: 'חזרה לשורות הראשונות', rows: 'שורות {a}–{b} מתוך {z}', cancelLink: 'ביטול הקישור', linked: 'יש קישור', willUnlink: 'הקישור יבוטל', willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
     leave: 'לסגור בלי להחיל את השינויים?', send: 'החלת שינויים: {n}', none: 'אין עדיין שינויים', badNumber: 'זה לא נראה כמו מספר טלפון.', twice: 'המספר כבר ברשימה.', many: 'עד {n} שינויים בבת אחת. החילו קודם את אלה.',
+    full: 'זה כבר לא נכנס יחד עם השאר. החילו קודם את השינויים הקודמים ואז הוסיפו את זה.', long: 'השם ארוך מדי. קצרו אותו.',
     sent: 'נשלח לבוט.', failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.',
     badLink: 'אין מה להציג. פתחו את הדף מהכפתור בבוט.', outside: 'פתחו את הדף מהכפתור בבוט: מכאן אי אפשר לשלוח.'},
 };
 (async () => {
-  const MOST = 20;
+  const MOST = 20, ROOM = 39;      // bytes: a link to a bot holds 64 characters, 11 of them are the mark and the code
+  const asBot = new URLSearchParams(location.search).get('b') || '', bot = /^[A-Za-z][A-Za-z0-9_]{1,28}bot$/i.test(asBot) ? asBot : '';
   const asked = new URLSearchParams(location.search).get('l') || '';
   const lang = Object.hasOwn(TEXTS, asked) ? asked : 'en';
   const t = (key, words = {}) => TEXTS[lang][key].replace(/\{(\w)\}/g, (_, k) => words[k]);
@@ -87,11 +93,58 @@ const TEXTS = {
   }
   // One change more, unless there are too many already. Every change can be undone until it is sent.
   function change(act, more = true) {
-    if (sent) return;
-    note = more && total() >= MOST ? t('many', {n: MOST}) : '';
+    if (sent) return false;
+    note = more && !bot && total() >= MOST ? t('many', {n: MOST}) : '';
+    const before = Object.entries(changes).map(([k, c]) => [k, c instanceof Map ? new Map(c) : new Set(c)]), size = bot && pack(list()).length;
     if (!note) act();
+    if (bot && pack(list()).length > Math.max(ROOM, size)) {     // does not fit in the link: put everything back
+      for (const [k, c] of before) changes[k] = c;
+      note = t(size ? 'full' : 'long');
+    }
     draw();
+    return !note;
   }
+
+  const list = () => [...[...changes.add].map(([number, {name, link}]) => ['add', number, name, link]),
+    ...[...changes.note].map(([number, name]) => ['note', number, name]),
+    ...['link', 'unlink', 'del', 'free'].flatMap(k => [...changes[k]].map(x => [k, x]))];
+
+  // The same packing is read by the bot, panel.py. Latin, Russian and Hebrew letters take one byte each.
+  const LETTERS = [...Array(64).keys()].map(i => String.fromCharCode(0x410 + i)).join('') + 'Ёё' + [...Array(27).keys()].map(i => String.fromCharCode(0x5D0 + i)).join('');
+  const KINDS = {add: 1, note: 2, del: 3, link: 4, unlink: 5, free: 6, turn: 7};
+  function pack(rows) {
+    const out = [];
+    const number = (x, n) => { for (let i = n - 1; i >= 0; i--) out.push(Number(BigInt(x) >> BigInt(8 * i) & 255n)); };
+    const named = (kind, flags, middle, name) => {
+      const short = [...name].map(c => c >= ' ' && c <= '~' ? c.charCodeAt(0) : LETTERS.includes(c) ? 128 + LETTERS.indexOf(c) : -1);
+      const wide = short.includes(-1), bytes = wide ? [...new TextEncoder().encode(name)] : short;
+      out.push(KINDS[kind] + flags + (wide ? 64 : 0));
+      middle();
+      out.push(Math.min(bytes.length, 255), ...bytes);
+    };
+    for (const [kind, x, name, link] of rows) {
+      if (kind === 'add') {
+        const digits = x.replace(/[^0-9]/g, ''), even = digits + (digits.length % 2 ? '0' : '');
+        named(kind, (link ? 16 : 0) + (x.startsWith('+') ? 32 : 0), () => {
+          out.push(digits.length);
+          for (let i = 0; i < even.length; i += 2) out.push(parseInt(even.slice(i, i + 2), 16));
+        }, name);
+      } else if (kind === 'note') named(kind, 0, () => number(x, 5), name);
+      else {
+        out.push(KINDS[kind]);
+        if (kind === 'turn') { out.push('pxq'.indexOf(x)); number(name, 2); }
+        else number(x, 5);
+      }
+    }
+    return out;
+  }
+  function toBot(rows, before) {
+    if (!bot) return app.sendData('p1:' + data.n + ':' + before);
+    const packed = btoa(String.fromCharCode(...pack(rows))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    app.openTelegramLink('https://t.me/' + bot + '?start=p1-' + data.n + packed);
+    setTimeout(() => app.close(), 300);
+  }
+  const clean = name => name.replace(/\p{C}/gu, '').trim();       // the bot drops invisible characters too
 
   function person([number, name, joined, week, all, last, linked], most) {
     const gone = changes.del.has(number), marks = [];
@@ -132,7 +185,7 @@ const TEXTS = {
         field.setAttribute('aria-label', t('name'));
         field.value = changes.note.get(number) || '';
         if (!joined) more.append(field, button(t('saveNote'), () => {
-          const value = field.value.trim();
+          const value = clean(field.value);
           change(() => value ? changes.note.set(number, value) : changes.note.delete(number), Boolean(value) && !changes.note.has(number));
         }));
         if (!joined) {
@@ -196,8 +249,8 @@ const TEXTS = {
       const end = here + data[k].length, pager = get('pane-' + k).querySelector('.pager');
       if (!Array.isArray(data.o) || (!here && end >= data.k[total])) return;
       pager.append(make('span', 'sub', t('rows', {a: here + 1, b: end, z: data.k[total]})));
-      if (end < data.k[total]) pager.append(button(t('more'), () => leave('from:' + k + ':' + end)));
-      if (here) pager.append(button(t('first'), () => leave('from:' + k + ':0')));
+      if (end < data.k[total]) pager.append(button(t('more'), () => leave('from:' + k + ':' + end, [['turn', k, end]])));
+      if (here) pager.append(button(t('first'), () => leave('from:' + k + ':0', [['turn', k, 0]])));
       pager.hidden = false;
     });
     show(Object.hasOwn(TABS, data.g || '') ? data.g : 'p');
@@ -254,13 +307,13 @@ const TEXTS = {
   }
 
   // Close the page, telling the bot what to show next. Changes that were not applied are lost, so ask first.
-  function leave(next) {
+  function leave(next, rows) {
     if (sent || !inside) return;
     const go = () => {
       if (sent) return;
       sent = true;
       guard();
-      try { app.sendData('p1:' + data.n + ':' + next); } catch { app.close(); }
+      try { toBot(rows, next); } catch { app.close(); }
     };
     if (total() && app.isVersionAtLeast('6.2')) app.showConfirm(t('leave'), yes => { if (yes) go(); });
     else go();
@@ -290,20 +343,16 @@ const TEXTS = {
       const same = n => n.replace(/\D/g, '').slice(-9) === digits.slice(-9);
       if (digits.length < 8 || digits.length > 17) { note = t('badNumber'); return draw(); }
       if (data.p.some(p => same(p[0])) || [...changes.add.keys()].some(same)) { note = t('twice'); return draw(); }
-      change(() => {
-        changes.add.set(number, {name: get('name').value.trim(), link: get('link').checked});
-        get('number').value = get('name').value = '';
-        get('number').blur();
-      });
+      if (!change(() => changes.add.set(number, {name: clean(get('name').value), link: get('link').checked}))) return;
+      get('number').value = get('name').value = '';
+      get('number').blur();
     });
     get('send').addEventListener('click', () => {
       if (sent || !total() || !inside) return;
-      const rows = [...[...changes.add].map(([number, {name, link}]) => ['add', number, name, link]),
-        ...[...changes.note].map(([number, name]) => ['note', number, name]),
-        ...['link', 'unlink', 'del', 'free'].flatMap(k => [...changes[k]].map(x => [k, x]))];
+      const rows = list();
       sent = true;
       guard();
-      try { app.sendData('p1:' + data.n + ':' + JSON.stringify(rows)); } catch { sent = false; note = t('failed'); }
+      try { toBot(rows, JSON.stringify(rows)); } catch { sent = false; note = t('failed'); }
       draw();
     });
     document.querySelector('main').hidden = document.querySelector('footer').hidden = false;
