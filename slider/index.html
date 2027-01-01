@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Choose a part</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -28,17 +28,18 @@
   </div>
   </div>
   <div id="dial">
-    <svg id="face" viewBox="-136 -136 272 272" aria-hidden="true">
-      <circle id="plate" r="135"></circle>
+    <svg id="face" viewBox="-168 -168 336 336" aria-hidden="true">
+      <circle id="plate" r="166"></circle>
       <g id="marks"></g>
-      <circle class="track" r="82"></circle>
-      <path id="moon" transform="translate(-1 -25)" d="M5-17A17 17 0 1 0 17 5A14 14 0 0 1 5-17Z"></path>
-      <g id="sun" transform="translate(0 -25)"><circle r="9"></circle><path d="M0-14V-19M0 14V19M-14 0H-19M14 0H19M-9.9-9.9L-13.4-13.4M9.9-9.9L13.4-13.4M-9.9 9.9L-13.4 13.4M9.9 9.9L13.4 13.4"></path></g>
+      <path class="track" d="M-96.17 96.17A136 136 0 1 1 96.17 96.17"></path>
+      <path id="moon" transform="translate(-1 -30)" d="M5-17A17 17 0 1 0 17 5A14 14 0 0 1 5-17Z"></path>
+      <g id="sun" transform="translate(0 -30)"><circle r="9"></circle><path d="M0-14V-19M0 14V19M-14 0H-19M14 0H19M-9.9-9.9L-13.4-13.4M9.9-9.9L13.4-13.4M-9.9 9.9L-13.4 13.4M9.9 9.9L13.4 13.4"></path></g>
     </svg>
-    <svg id="disc" viewBox="-136 -136 272 272">
-      <text id="middle" y="26"></text>
-      <g id="knobEnd" class="knob" role="slider" tabindex="0"><circle cy="-82" r="14.5"></circle></g>
-      <g id="knobStart" class="knob" role="slider" tabindex="0"><circle cy="-82" r="17"></circle></g>
+    <svg id="disc" viewBox="-168 -168 336 336">
+      <path id="part" pathLength="1000" d="M-96.17 96.17A136 136 0 1 1 96.17 96.17"></path>
+      <text id="middle" y="24"></text>
+      <g id="knobEnd" class="knob" role="slider" tabindex="0"><circle class="halo" cx="-136" r="22"></circle><circle cx="-136" r="14.5"></circle></g>
+      <g id="knobStart" class="knob" role="slider" tabindex="0"><circle class="halo" cx="-136" r="22"></circle><circle cx="-136" r="17"></circle></g>
     </svg>
   </div>
   <p id="status" role="status"></p>
@@ -46,6 +47,6 @@
   <button id="convert" disabled data-t="convert">Convert</button>
 </main>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
