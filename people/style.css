@@ -5,7 +5,7 @@
 body{margin:0;padding:16px 16px 96px;font:16px/1.35 system-ui,sans-serif;color:var(--text);background:var(--bg)}
 #sky{position:fixed;top:0;left:0;width:100%;z-index:-1;pointer-events:none}
 main{max-width:480px;margin:0 auto}
-.box,.person{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:var(--panel)}
+.box{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:var(--panel)}
 #top{display:grid;grid-template-columns:132px 1fr;gap:4px 16px;align-items:center}
 #gauge{position:relative;text-align:center}
 #gauge svg{display:block;width:100%}
@@ -22,13 +22,28 @@ dt{font-size:14px;color:var(--label)}
 dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 #week{color:var(--num)}
 #since{grid-column:1/-1;margin:6px 0 0;font-size:12px;color:var(--label)}
-h2{display:flex;justify-content:space-between;align-items:baseline;margin:18px 14px 8px;font-size:17px}
-h2 small{font-size:12px;font-weight:400;color:var(--num)}
+#tabs{display:flex;gap:6px;margin:0 0 10px;padding:5px;border-radius:16px;background:var(--panel)}
+#tabs button{flex:1 1 0;min-width:0;min-height:62px;margin:0;padding:6px 4px;border-color:transparent;font-size:13px;line-height:1.2;color:var(--label);background:none}
+#tabs b{display:block;margin-top:3px;font-size:17px;color:var(--text)}
+#tabs [aria-selected=true]{color:var(--text);background:var(--field);border-color:var(--mark)}
+#tabs [aria-selected=true] b{color:var(--mark)}
 h3{margin:0 0 8px;font-size:16px}
-.person{padding:0;overflow:hidden}
-.head{display:block;width:100%;min-height:0;margin:0;padding:12px 14px;border:0;border-radius:0;text-align:start;background:none}
-.line{display:flex;justify-content:space-between;gap:10px}
-.line b{overflow-wrap:anywhere}
+.sheet{padding:0;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 6px;white-space:nowrap;font-size:12px;font-weight:600;text-align:center;color:var(--label);background:var(--hole)}
+th:first-child,td:first-child{padding-inline-start:14px;text-align:start}
+td:last-child,th:last-child{padding-inline-end:14px}
+td{padding:10px 6px;text-align:center;vertical-align:middle;border-top:1px solid var(--track)}
+td b{overflow-wrap:anywhere}
+td .sub{display:block;overflow-wrap:anywhere}
+.none{margin:0;padding:14px}
+.date{font-size:14px;white-space:nowrap}
+#pane-x .act{width:1%}
+.act button{min-height:38px;margin:0;padding:4px 10px;font-size:13px}
+.person .line{cursor:pointer}
+.person .line td:first-child{padding:0}
+.person .line+tr td{padding:0;border:0}
+.head{min-height:0;margin:0;padding:10px 6px;padding-inline-start:14px;border:0;border-radius:0;text-align:start;background:none}
 .sub{font-size:13px;color:var(--label)}
 .count{white-space:nowrap;font-weight:700;color:var(--num);font-variant-numeric:tabular-nums}
 .rail{display:block;height:4px;margin-top:8px;border-radius:2px;background:var(--track)}
@@ -36,20 +51,16 @@ h3{margin:0 0 8px;font-size:16px}
 .dot{display:inline-block;width:10px;height:10px;margin-inline-end:8px;border:2px solid var(--mark);border-radius:50%}
 .dot.on{background:var(--mark)}
 .more{padding:0 14px 12px}
-.gone .line b{text-decoration:line-through;opacity:.6}
+.gone .head b{text-decoration:line-through;opacity:.6}
 .changed{outline:2px solid var(--mark);outline-offset:-2px}
 .mark{display:block;margin-top:4px;font-size:13px;color:var(--mark)}
 .gone .mark,.red{color:var(--five)!important}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--track)}
-.row div{min-width:0;overflow-wrap:anywhere}
-.row button{width:auto;min-height:38px;margin:0;padding:4px 12px;flex:none}
 button,input:not([type=checkbox]){display:block;width:100%;min-height:46px;margin-top:8px;padding:4px 12px;border:1px solid var(--track);border-radius:12px;font:inherit;color:inherit;background:var(--field)}
 input:focus{outline:2px solid var(--mark)}
-button:focus-visible,summary:focus-visible{outline:2px solid var(--mark);outline-offset:-2px}
+button:focus-visible{outline:2px solid var(--mark);outline-offset:-2px}
 button[aria-pressed=true]{color:var(--mark);border-color:var(--mark)}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-size:14px}
 .check input{width:22px;height:22px;accent-color:var(--mark)}
-summary{min-height:28px;cursor:pointer}
 #status{max-width:480px;margin:8px auto;font-size:14px;text-align:center;color:var(--text)}
 footer{position:fixed;left:0;right:0;bottom:0;padding:10px 16px 14px;background:var(--bg)}
 footer button{max-width:480px;min-height:52px;margin:0 auto;font-weight:600;color:var(--on);background:var(--go);border-color:var(--mark);filter:var(--halo)}
