@@ -1,6 +1,7 @@
 'use strict';
-// Selects a time range and hands it to the bot through Telegram.WebApp.sendData.
-// The page gets only a duration (d) and a one-time code (j); the bot re-checks both.
+// Selects a time range and hands it to the bot. The button under the bot's card cannot use Telegram.WebApp.sendData,
+// so the page opens a link to the bot (b) with the range inside.
+// The page gets only a duration (d), a one-time code (j) and the bot's public name; the bot re-checks the range and the code.
 const TEXTS = {
   en: {title: 'Choose a part', start: 'Start', length: 'Length', end: 'End', full: 'Full track', convert: 'Convert',
     near: 'A part is at least 10 seconds',
@@ -27,8 +28,9 @@ const TEXTS = {
 (() => {
   const MIN = 10;
   const query = new URLSearchParams(location.search);
-  const d = query.get('d') || '', code = query.get('j') || '';
-  const valid = /^[1-9][0-9]{0,4}$/.test(d) && Number(d) <= 86400 && /^[A-Za-z0-9_-]{8,32}$/.test(code);
+  const d = query.get('d') || '', code = query.get('j') || '', bot = query.get('b') || '';
+  const valid = /^[1-9][0-9]{0,4}$/.test(d) && Number(d) <= 86400 && /^[A-Za-z0-9_-]{8,32}$/.test(code)
+    && /^(?:[A-Za-z][A-Za-z0-9_]{1,28}bot)?$/i.test(bot);
   const lang = Object.hasOwn(TEXTS, query.get('l') || '') ? query.get('l') : 'en', text = TEXTS[lang];
   const duration = valid ? Number(d) : 0;
   const app = window.Telegram && window.Telegram.WebApp;
@@ -287,7 +289,10 @@ const TEXTS = {
   get('convert').addEventListener('click', () => {
     if (!valid || !inside || sent || held.start || held.end) return;
     try {
-      app.sendData('v1:' + code + (full ? ':full' : ':trim:' + start + ':' + end));
+      if (bot) {
+        app.openTelegramLink('https://t.me/' + bot + '?start=v1-' + code + (full ? '-full' : '-' + start + '-' + end));
+        setTimeout(() => app.close(), 300);
+      } else app.sendData('v1:' + code + (full ? ':full' : ':trim:' + start + ':' + end));      // a button under the message field
       sent = true;
     } catch {
       note = text.failed;
@@ -364,16 +369,6 @@ const TEXTS = {
     app.ready();
     app.expand();
     if (app.disableVerticalSwipes) app.disableVerticalSwipes();
-    // Telegram hides the bot's buttons when it opens a page and does not bring them back after the cross.
-    // With an arrow in its place the page can tell the bot, and the bot shows them again.
-    if (valid && app.isVersionAtLeast('6.1')) {
-      app.BackButton.onClick(() => {
-        // The page closes in any case, also when the message to the bot did not go through
-        if (!sent) { sent = true; try { app.sendData('v1:' + code + ':close'); } catch { /* below */ } }
-        setTimeout(() => app.close(), 400);
-      });
-      app.BackButton.show();
-    }
     const theme = () => {
       const dark = app.colorScheme === 'dark';
       document.documentElement.classList.toggle('dark', dark);
