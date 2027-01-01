@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Choose a part</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -27,6 +27,7 @@
     <div class="ends"><span>0:00</span><span id="total"></span></div>
   </div>
   </div>
+  <div id="middle-row">
   <div id="dial">
     <svg id="face" viewBox="-168 -168 336 336" aria-hidden="true">
       <circle id="plate" r="166"></circle>
@@ -42,11 +43,14 @@
       <g id="knobStart" class="knob" role="slider" tabindex="0"><circle class="halo" cx="-136" r="22"></circle><circle cx="-136" r="17"></circle></g>
     </svg>
   </div>
+  </div>
+  <div id="foot">
   <p id="status" role="status"></p>
   <button id="full" aria-pressed="false" data-t="full">Full track</button>
   <button id="convert" disabled data-t="convert">Convert</button>
+  </div>
 </main>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

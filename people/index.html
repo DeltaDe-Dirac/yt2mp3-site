@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>People</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main hidden>
+  <section id="top" class="box">
+    <div id="gauge">
+      <svg viewBox="-60 -60 120 120" aria-hidden="true">
+        <path class="track" d="M-33.94 33.94A48 48 0 1 1 33.94 33.94"></path>
+        <path id="part" pathLength="1000" d="M-33.94 33.94A48 48 0 1 1 33.94 33.94"></path>
+      </svg>
+      <div id="middle"><b id="used"></b><span id="limit"></span></div>
+      <span class="under" data-t="space"></span>
+    </div>
+    <dl>
+      <div><dt data-t="week"></dt><dd id="week"></dd></div>
+      <div><dt data-t="all"></dt><dd id="all"></dd></div>
+      <div><dt data-t="joined"></dt><dd id="joined"></dd></div>
+    </dl>
+    <p id="since"></p>
+  </section>
+  <h2><span data-t="people"></span><small data-t="legend"></small></h2>
+  <div id="people"></div>
+  <form id="add" class="box">
+    <h3 data-t="add"></h3>
+    <input id="number" type="tel" dir="ltr" autocomplete="off" maxlength="40" placeholder="+972 50 123 4567">
+    <input id="name" autocomplete="off" maxlength="64">
+    <label class="check"><input id="link" type="checkbox" checked><span data-t="withLink"></span></label>
+    <button data-t="addButton"></button>
+  </form>
+  <details class="box"><summary><span data-t="black"></span> <b id="blackCount"></b></summary><div id="black"></div></details>
+  <details class="box"><summary><span data-t="tried"></span> <b id="triedCount"></b></summary><div id="tried"></div></details>
+</main>
+<p id="status" role="status"></p>
+<footer hidden><button id="send"></button></footer>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

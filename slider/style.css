@@ -1,10 +1,11 @@
 :root{--bg:#eaf5fd;--hole:#fff;--field:#fff;--panel:#f1f5f4d9;--plate:#f1f5f4;--track:#d6dfdb;--text:#15201c;--label:#56645f;--mark:#0b9a62;--five:#d23b3b;--num:#bc8200;--go:#0b9a62;--on:#fff;--halo:none;--soft:0;--shine:none;--glow5:none;--glowN:none}
 .dark{--bg:#151b33;--hole:#12161c;--field:#1a2028;--panel:transparent;--plate:#1a2028;--track:#2c3541;--text:#f3f6f9;--label:#a3aebf;--mark:#3dff8f;--five:#ff3b5c;--num:#fff03a;--go:#15251e;--on:#3dff8f;--halo:drop-shadow(0 0 5px #3dff8f80);--soft:.2;--shine:0 0 8px #3dff8f80;--glow5:drop-shadow(0 0 3px #ff3b5cb0);--glowN:drop-shadow(0 0 4px #fff03a90)}
 *{box-sizing:border-box}
-body{margin:0;padding:16px;font:16px system-ui,sans-serif;text-align:center;color:var(--text);background:var(--bg);-webkit-user-select:none;user-select:none}
+body{--foot:max(16px,8px + env(safe-area-inset-bottom,0px),8px + var(--tg-safe-area-inset-bottom,0px));margin:0;padding:16px 16px var(--foot);font:16px system-ui,sans-serif;text-align:center;color:var(--text);background:var(--bg);-webkit-user-select:none;user-select:none}
 #sky{position:fixed;top:0;left:0;width:100%;z-index:-1;pointer-events:none}
 #panel{margin:-8px -8px 0;padding:8px 8px 6px;border-radius:16px;background:var(--panel)}
-main{max-width:480px;margin:0 auto}
+main{display:flex;flex-direction:column;max-width:480px;min-height:calc(var(--tg-viewport-stable-height,100vh) - 16px - var(--foot));margin:0 auto}
+#middle-row{flex:1;display:flex;align-items:center;justify-content:center}      /* the dial in the middle, the buttons under the thumb */
 [hidden]{display:none!important}
 .times{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:start;font-size:14px;color:var(--label)}
 .times input,.times output{display:block;width:100%;margin-top:4px;padding:8px 2px;border:0;border-radius:10px;font:600 20px system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;color:var(--text);background:transparent}
@@ -25,7 +26,7 @@ main{max-width:480px;margin:0 auto}
 #right:after{background:var(--hole)}
 .thumb:focus-visible:after{outline:2px solid var(--text);outline-offset:2px}
 .ends{display:flex;justify-content:space-between;margin:0 4px;font-size:13px;color:var(--label)}
-#dial{position:relative;width:100%;max-width:400px;margin:10px auto 0}
+#dial{position:relative;width:100%;max-width:400px;margin:10px 0 0}
 #face,#disc{display:block;width:100%}
 #face{will-change:transform}
 #disc{position:absolute;top:0;left:0;height:100%;touch-action:none;cursor:grab;will-change:transform}
@@ -52,5 +53,5 @@ button{display:block;width:100%;min-height:46px;padding:4px;border:1px solid var
 #full[aria-pressed=true]{color:var(--mark);border-color:var(--mark)}
 #convert{margin-top:10px;min-height:52px;font-weight:600;color:var(--on);background:var(--go);border-color:var(--mark);filter:var(--halo)}
 #full:disabled,#convert:disabled{color:var(--label);background:var(--hole);border-color:var(--track);filter:none}
-@media (max-height:680px){body{padding:8px 16px}#rail{margin-top:4px}#dial{width:300px;margin-top:6px}p{margin:6px 0}}
-@media (max-height:600px){#dial{width:248px}#rail{margin-top:0}.ends{margin-top:-8px}}
+@media (max-height:680px){body{padding-top:8px}main{min-height:calc(var(--tg-viewport-stable-height,100vh) - 8px - var(--foot))}#rail{margin-top:4px}#dial{width:300px;margin-top:6px}p{margin:6px 0}}
+@media (max-height:600px){#dial{width:248px}#rail{margin-top:0}.ends{margin-top:-8px}#middle-row #dial{margin-top:0}p{margin:3px 0;min-height:2.4em}#convert{margin-top:8px}}

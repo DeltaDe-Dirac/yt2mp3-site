@@ -364,6 +364,16 @@ const TEXTS = {
     app.ready();
     app.expand();
     if (app.disableVerticalSwipes) app.disableVerticalSwipes();
+    // Telegram hides the bot's buttons when it opens a page and does not bring them back after the cross.
+    // With an arrow in its place the page can tell the bot, and the bot shows them again.
+    if (valid && app.isVersionAtLeast('6.1')) {
+      app.BackButton.onClick(() => {
+        if (sent) return;
+        sent = true;
+        try { app.sendData('v1:' + code + ':close'); } catch { app.close(); }
+      });
+      app.BackButton.show();
+    }
     const theme = () => {
       const dark = app.colorScheme === 'dark';
       document.documentElement.classList.toggle('dark', dark);
