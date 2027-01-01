@@ -11,7 +11,7 @@ const TEXTS = {
     saveNote: 'Change the name', link: 'Make a personal link', remove: 'Remove', undo: 'Undo', free: 'Unblock',
     black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
     more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
-    back: 'Back to the lists', earlier: 'Earlier', newest: 'To the latest', whole: 'Full track', piece: 'Part', noDate: 'Date unknown', trash: 'Remove {x}', keep: 'Keep {x}',
+    back: 'Back to the lists', earlier: 'Earlier', newest: 'To the latest', whole: 'Full track', piece: 'Part', trash: 'Remove {x}', keep: 'Keep {x}',
     leave: 'Close without applying the changes?', send: 'Apply changes: {n}', none: 'No changes yet', badNumber: 'This does not look like a phone number.', twice: 'This number is already on the list.', many: 'Up to {n} changes at a time. Apply these first.',
     full: 'These do not all fit in one go. Apply the earlier changes first, then add this one.', long: 'This name is too long. Make it shorter.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
@@ -23,7 +23,7 @@ const TEXTS = {
     saveNote: 'Изменить имя', link: 'Сделать личную ссылку', remove: 'Убрать', undo: 'Отменить', free: 'Разблокировать',
     black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
     more: 'Следующие строки', first: 'К первым строкам', rows: 'Строки {a}–{b} из {z}', cancelLink: 'Отменить ссылку', linked: 'есть ссылка', willUnlink: 'ссылка будет отменена', willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
-    back: 'Назад к спискам', earlier: 'Раньше', newest: 'К последним', whole: 'Полный трек', piece: 'Часть', noDate: 'Дата неизвестна', trash: 'Убрать: {x}', keep: 'Оставить: {x}',
+    back: 'Назад к спискам', earlier: 'Раньше', newest: 'К последним', whole: 'Полный трек', piece: 'Часть', trash: 'Убрать: {x}', keep: 'Оставить: {x}',
     leave: 'Закрыть, не применяя изменения?', send: 'Применить изменения: {n}', none: 'Изменений пока нет', badNumber: 'Это не похоже на номер телефона.', twice: 'Этот номер уже в списке.', many: 'За один раз до {n} изменений. Сначала примените эти.',
     full: 'Это уже не помещается вместе с остальными. Сначала примените прежние изменения, потом добавьте это.', long: 'Имя слишком длинное. Сократите его.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
@@ -35,7 +35,7 @@ const TEXTS = {
     saveNote: 'שינוי השם', link: 'יצירת קישור אישי', remove: 'הסרה', undo: 'ביטול', free: 'שחרור מחסימה',
     black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
     more: 'השורות הבאות', first: 'חזרה לשורות הראשונות', rows: 'שורות {a}–{b} מתוך {z}', cancelLink: 'ביטול הקישור', linked: 'יש קישור', willUnlink: 'הקישור יבוטל', willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
-    back: 'חזרה לרשימות', earlier: 'מוקדם יותר', newest: 'אל האחרונות', whole: 'הקובץ המלא', piece: 'קטע', noDate: 'תאריך לא ידוע', trash: 'הסרה: {x}', keep: 'להשאיר: {x}',
+    back: 'חזרה לרשימות', earlier: 'מוקדם יותר', newest: 'אל האחרונות', whole: 'הקובץ המלא', piece: 'קטע', trash: 'הסרה: {x}', keep: 'להשאיר: {x}',
     leave: 'לסגור בלי להחיל את השינויים?', send: 'החלת שינויים: {n}', none: 'אין עדיין שינויים', badNumber: 'זה לא נראה כמו מספר טלפון.', twice: 'המספר כבר ברשימה.', many: 'עד {n} שינויים בבת אחת. החילו קודם את אלה.',
     full: 'זה כבר לא נכנס יחד עם השאר. החילו קודם את השינויים הקודמים ואז הוסיפו את זה.', long: 'השם ארוך מדי. קצרו אותו.',
     sent: 'נשלח לבוט.', failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.',
@@ -157,7 +157,7 @@ const TEXTS = {
   // What the page has already shown of everybody's conversions stays in this phone's browser storage, so the bot sends only what is missing.
   // {number: [[key, video, title, length, from, to, key of the next older one or 0], …]}, newest first. The key is the time in seconds;
   // conversions made before the bot kept the time have small keys. Without storage the page shows only what came in the address.
-  const DATED = 1e9, KEPT = 2000, STORE = 'yt2mp3-history:' + bot.toLowerCase();
+  const DATED = 1e9, FIRST_DAY = new Date(2027, 0, 1, 12) / 1000, KEPT = 2000, STORE = 'yt2mp3-history:' + bot.toLowerCase();
   let past = {};
   function keep() {
     try { localStorage.setItem(STORE, JSON.stringify(past)); } catch { /* full or switched off */ }
@@ -192,7 +192,7 @@ const TEXTS = {
     if (top && (!list.length || list[0][0] !== top)) box.append(ask(list.length ? 'newest' : 'earlier', 0));
     let shownDay = '', shownVideo = '';
     list.forEach(([key, video, title, length, from, to, next], n) => {
-      const date = key >= DATED ? fullDay(key) : t('noDate');
+      const date = fullDay(key >= DATED ? key : FIRST_DAY);       // rows without a time: all made on the day the bot began to keep them
       if (date !== shownDay) { box.append(make('h4', 'day', date)); shownVideo = ''; }
       shownDay = date;
       if (video !== shownVideo) {
