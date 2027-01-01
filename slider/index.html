@@ -1,44 +1,44 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Выбор отрезка</title>
+<title>Choose a part</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <div class="times">
-    <label>Начало<input id="start" inputmode="text" autocomplete="off" spellcheck="false" maxlength="8"></label>
-    <div>Длина<output id="length"></output></div>
-    <label>Конец<input id="end" inputmode="text" autocomplete="off" spellcheck="false" maxlength="8"></label>
+    <label><span data-t="start">Start</span><input id="start" inputmode="text" autocomplete="off" spellcheck="false" maxlength="8"></label>
+    <div><span data-t="length">Length</span><output id="length"></output></div>
+    <label><span data-t="end">End</span><input id="end" inputmode="text" autocomplete="off" spellcheck="false" maxlength="8"></label>
   </div>
   <div id="editor">
     <div id="rail">
       <div id="span"></div>
-      <div class="thumb" id="left" role="slider" tabindex="0" aria-label="Начало"></div>
-      <div class="thumb" id="right" role="slider" tabindex="0" aria-label="Конец"></div>
+      <div class="thumb" id="left" role="slider" tabindex="0" aria-label="Start"></div>
+      <div class="thumb" id="right" role="slider" tabindex="0" aria-label="End"></div>
     </div>
     <div class="ends"><span>0:00</span><span id="total"></span></div>
     <p id="which"></p>
     <div class="row" id="steps">
-      <button data-step="-60">−1 м</button>
+      <button data-step="-60">−1 m</button>
       <button data-step="-10">−10</button>
       <button data-step="-1">−1</button>
       <button data-step="1">+1</button>
       <button data-step="10">+10</button>
-      <button data-step="60">+1 м</button>
+      <button data-step="60">+1 m</button>
     </div>
   </div>
   <p id="status" role="status"></p>
   <div class="row">
-    <button id="full" aria-pressed="false">Целиком</button>
-    <button id="reset">Сбросить</button>
+    <button id="full" aria-pressed="false" data-t="full">Full track</button>
+    <button id="reset" data-t="reset">Reset</button>
   </div>
-  <button id="convert" disabled>Конвертировать</button>
+  <button id="convert" disabled data-t="convert">Convert</button>
 </main>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="app.js"></script>

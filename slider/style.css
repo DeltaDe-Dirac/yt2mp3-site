@@ -27,3 +27,5 @@ button{flex:1;min-width:0;min-height:46px;padding:4px;border:0;border-radius:12p
 button:disabled{opacity:.5}
 #convert{width:100%;margin-top:10px;min-height:52px;font-weight:600}
 #convert,[aria-pressed=true]{color:var(--on);background:var(--accent)}
+.times,#editor,.times input{direction:ltr}
+#which,#steps button{unicode-bidi:plaintext}

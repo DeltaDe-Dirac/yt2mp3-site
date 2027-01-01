@@ -1,11 +1,35 @@
 'use strict';
 // Selects a time range and hands it to the bot through Telegram.WebApp.sendData.
 // The page gets only a duration (d) and a one-time code (j); the bot re-checks both.
+const TEXTS = {
+  en: {title: 'Choose a part', start: 'Start', length: 'Length', end: 'End', full: 'Full track', reset: 'Reset', convert: 'Convert',
+    minute: 'm', movesStart: 'The buttons move the start', movesEnd: 'The buttons move the end',
+    badLink: 'The link is incomplete. Open this page with the button in the bot.', sent: 'Sent to the bot.',
+    outside: 'Open this page with the button in the bot: it cannot send from here.', whole: 'The full track',
+    hint: 'Drag the handles or type the time', badTime: 'Could not read the time. Example: 1:02:03 or 2:45',
+    fixed: 'Corrected: a part is at least 10 seconds and stays inside the track',
+    failed: 'Not sent. Close this page and open it again with the button in the bot.'},
+  ru: {title: 'Выбор отрезка', start: 'Начало', length: 'Длина', end: 'Конец', full: 'Целиком', reset: 'Сбросить', convert: 'Конвертировать',
+    minute: 'м', movesStart: 'Кнопки двигают начало', movesEnd: 'Кнопки двигают конец',
+    badLink: 'Ссылка неполная. Откройте страницу кнопкой в боте.', sent: 'Отправлено боту.',
+    outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.', whole: 'Запись целиком',
+    hint: 'Двигайте ручки или впишите время', badTime: 'Не понял время. Пример: 1:02:03 или 2:45',
+    fixed: 'Поправил: отрезок от 10 секунд и в пределах записи',
+    failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.'},
+  he: {title: 'בחירת קטע', start: 'התחלה', length: 'אורך', end: 'סוף', full: 'הקובץ המלא', reset: 'איפוס', convert: 'המרה',
+    minute: 'ד׳', movesStart: 'הכפתורים מזיזים את ההתחלה', movesEnd: 'הכפתורים מזיזים את הסוף',
+    badLink: 'הקישור לא שלם. פתחו את הדף מהכפתור בבוט.', sent: 'נשלח לבוט.',
+    outside: 'פתחו את הדף מהכפתור בבוט: מכאן אי אפשר לשלוח.', whole: 'הקובץ המלא',
+    hint: 'גררו את הידיות או הקלידו זמן', badTime: 'לא הבנתי את הזמן. דוגמה: 1:02:03 או 2:45',
+    fixed: 'תיקנתי: קטע של 10 שניות לפחות ובתוך ההקלטה',
+    failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.'},
+};
 (() => {
   const MIN = 10;
   const query = new URLSearchParams(location.search);
   const d = query.get('d') || '', code = query.get('j') || '';
   const valid = /^[1-9][0-9]{0,4}$/.test(d) && Number(d) <= 86400 && /^[A-Za-z0-9_-]{8,32}$/.test(code);
+  const lang = Object.hasOwn(TEXTS, query.get('l') || '') ? query.get('l') : 'en', text = TEXTS[lang];
   const duration = valid ? Number(d) : 0;
   const app = window.Telegram && window.Telegram.WebApp;
   const inside = Boolean(app && app.platform && app.platform !== 'unknown');
@@ -44,15 +68,15 @@
     get('length').textContent = show(b - a);
     get('total').textContent = show(duration);
     get('editor').hidden = full || !valid;
-    get('which').textContent = 'Кнопки двигают ' + (active === 'start' ? 'начало' : 'конец');
+    get('which').textContent = active === 'start' ? text.movesStart : text.movesEnd;
     get('full').setAttribute('aria-pressed', String(full));
     get('full').disabled = get('reset').disabled = off || short;
     for (const b of get('steps').children) b.disabled = off;
     get('convert').disabled = off || !inside;
-    get('status').textContent = !valid ? 'Ссылка неполная. Откройте страницу кнопкой в боте.'
-      : sent ? 'Отправлено боту.'
-      : note || (!inside ? 'Откройте страницу кнопкой в боте: здесь отправить нельзя.'
-      : full ? 'Запись целиком' : 'Двигайте ручки или впишите время');
+    get('status').textContent = !valid ? text.badLink
+      : sent ? text.sent
+      : note || (!inside ? text.outside
+      : full ? text.whole : text.hint);
   }
 
   function move(name, value) {
@@ -90,13 +114,13 @@
     ui[name].addEventListener('focus', () => { active = name; draw(); ui[name].select(); });
     ui[name].addEventListener('keydown', e => { if (e.key === 'Enter') ui[name].blur(); });
     ui[name].addEventListener('blur', () => {
-      const text = ui[name].value, value = parse(text);
+      const value = parse(ui[name].value);
       if (value === null) {
-        note = 'Не понял время. Пример: 1:02:03 или 2:45';
+        note = text.badTime;
         draw();
       } else if (value !== now(name)) {
         move(name, value);
-        if (now(name) !== value) { note = 'Поправил: отрезок от ' + MIN + ' секунд и в пределах записи'; draw(); }
+        if (now(name) !== value) { note = text.fixed; draw(); }
       } else draw();
     });
   }
@@ -112,10 +136,19 @@
       app.sendData('v1:' + code + (full ? ':full' : ':trim:' + start + ':' + end));
       sent = true;
     } catch {
-      note = 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.';
+      note = text.failed;
     }
     draw();
   });
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.title = text.title;
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = text[el.dataset.t];
+  ui.left.setAttribute('aria-label', text.start);
+  ui.right.setAttribute('aria-label', text.end);
+  for (const b of get('steps').children)
+    if (Math.abs(b.dataset.step) === 60) b.textContent = (b.dataset.step < 0 ? '−' : '+') + '1 ' + text.minute;
 
   if (inside) {
     app.ready();
