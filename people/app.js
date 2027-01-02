@@ -11,8 +11,8 @@ const TEXTS = {
     black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
     more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
     back: 'Back to the lists', earlier: 'Earlier', newest: 'To the latest', whole: 'Full track', piece: 'Part', trash: 'Remove {x}', keep: 'Keep {x}',
-    features: 'Features', search: 'Search by name', record: 'Saved searches', onAll: 'On for everyone', offAll: 'Off for everyone except you', willOn: 'will be switched on for everyone', willOff: 'will be switched off for everyone except you',
-    needSearch: 'Without search by name there is nothing to save.', safe: 'Switching off only hides a feature from people. Nothing saved is erased: switch it on and everything is back.',
+    features: 'Features', isOn: 'On', isOff: 'Off', record: 'Saved searches', onAll: 'On for everyone', offAll: 'Off for everyone except you', willOn: 'will be switched on for everyone', willOff: 'will be switched off for everyone except you',
+    safe: 'While this is off, people are not told about it and nothing new of theirs is saved. What was saved before is not erased. Search by name works for everyone.',
     leave: 'Close without applying the changes?', send: 'Apply changes: {n}', none: 'No changes yet', badNumber: 'This does not look like a phone number.', twice: 'This number is already on the list.', many: 'Up to {n} changes at a time. Apply these first.',
     full: 'These do not all fit in one go. Apply the earlier changes first, then add this one.', long: 'This name is too long. Make it shorter.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
@@ -24,8 +24,8 @@ const TEXTS = {
     black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
     more: 'Следующие строки', first: 'К первым строкам', rows: 'Строки {a}–{b} из {z}', cancelLink: 'Отменить ссылку', linked: 'есть ссылка', willUnlink: 'ссылка будет отменена', willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
     back: 'Назад к спискам', earlier: 'Раньше', newest: 'К последним', whole: 'Полный трек', piece: 'Часть', trash: 'Убрать: {x}', keep: 'Оставить: {x}',
-    features: 'Функции', search: 'Поиск по названию', record: 'Запись поисков', onAll: 'Включено для всех', offAll: 'Выключено для всех, кроме вас', willOn: 'включится для всех', willOff: 'выключится для всех, кроме вас',
-    needSearch: 'Без поиска по названию записывать нечего.', safe: 'Выключенная функция просто пропадает у людей. Сохранённое не стирается: включите её, и всё вернётся.',
+    features: 'Функции', isOn: 'Вкл', isOff: 'Выкл', record: 'Запись поисков', onAll: 'Включено для всех', offAll: 'Выключено для всех, кроме вас', willOn: 'включится для всех', willOff: 'выключится для всех, кроме вас',
+    safe: 'Пока запись выключена, люди не получают сообщений о ней, и новое не сохраняется. Сохранённое раньше не стирается. Поиск по названию работает у всех.',
     leave: 'Закрыть, не применяя изменения?', send: 'Применить изменения: {n}', none: 'Изменений пока нет', badNumber: 'Это не похоже на номер телефона.', twice: 'Этот номер уже в списке.', many: 'За один раз до {n} изменений. Сначала примените эти.',
     full: 'Это уже не помещается вместе с остальными. Сначала примените прежние изменения, потом добавьте это.', long: 'Имя слишком длинное. Сократите его.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
@@ -37,8 +37,8 @@ const TEXTS = {
     black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
     more: 'השורות הבאות', first: 'חזרה לשורות הראשונות', rows: 'שורות {a}–{b} מתוך {z}', cancelLink: 'ביטול הקישור', linked: 'יש קישור', willUnlink: 'הקישור יבוטל', willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
     back: 'חזרה לרשימות', earlier: 'מוקדם יותר', newest: 'אל האחרונות', whole: 'הקובץ המלא', piece: 'קטע', trash: 'הסרה: {x}', keep: 'להשאיר: {x}',
-    features: 'אפשרויות', search: 'חיפוש לפי שם', record: 'שמירת חיפושים', onAll: 'פועל אצל כולם', offAll: 'כבוי אצל כולם חוץ ממך', willOn: 'יופעל אצל כולם', willOff: 'יכובה אצל כולם חוץ ממך',
-    needSearch: 'בלי חיפוש לפי שם אין מה לשמור.', safe: 'כיבוי רק מסתיר את האפשרות מהאנשים. מה שנשמר לא נמחק: הפעילו שוב והכול חוזר.',
+    features: 'אפשרויות', isOn: 'פועל', isOff: 'כבוי', record: 'שמירת חיפושים', onAll: 'פועל אצל כולם', offAll: 'כבוי אצל כולם חוץ ממך', willOn: 'יופעל אצל כולם', willOff: 'יכובה אצל כולם חוץ ממך',
+    safe: 'כל עוד השמירה כבויה, אנשים לא מקבלים הודעות עליה ושום דבר חדש לא נשמר. מה שנשמר קודם לא נמחק. חיפוש לפי שם פועל אצל כולם.',
     leave: 'לסגור בלי להחיל את השינויים?', send: 'החלת שינויים: {n}', none: 'אין עדיין שינויים', badNumber: 'זה לא נראה כמו מספר טלפון.', twice: 'המספר כבר ברשימה.', many: 'עד {n} שינויים בבת אחת. החילו קודם את אלה.',
     full: 'זה כבר לא נכנס יחד עם השאר. החילו קודם את השינויים הקודמים ואז הוסיפו את זה.', long: 'השם ארוך מדי. קצרו אותו.',
     sent: 'נשלח לבוט.', failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.',
@@ -337,7 +337,7 @@ const TEXTS = {
   // Three tabs, each with its own table. Changes wait in all of them until they are applied together.
   const TABS = {p: [0, ['who', 'inWeek', 'inAll', '']], x: [2, ['who', 'lastOne', '']], q: [3, ['who', 'times', 'lastOne']]};
   // What the admin can switch off for everyone else, in the order of the bot's features.py. A bot without switches sends no v: then there is no such tab.
-  const FEATURES = Array.isArray(data && data.v) ? ['search', 'record'].slice(0, data.v.length) : [];
+  const FEATURES = Array.isArray(data && data.v) ? ['record'].slice(0, data.v.length) : [];
   const SHOWN = [...Object.keys(TABS), ...(FEATURES.length ? ['s'] : [])];
   const turned = i => changes.set.has(i) ? changes.set.get(i) : Boolean(data.v[i]);
   function switches() {
@@ -346,7 +346,6 @@ const TEXTS = {
       const on = turned(i), waits = changes.set.has(i), row = button('', () => change(() => waits ? changes.set.delete(i) : changes.set.set(i, !on), !waits), 'switch' + (waits ? ' changed' : ''));
       const words = make('span', 'words'), rail = make('span', 'toggle');
       words.append(make('b', '', t(name)), make('span', waits ? 'mark' : 'sub', t(waits ? on ? 'willOn' : 'willOff' : on ? 'onAll' : 'offAll')));
-      if (name === 'record' && on && !turned(0)) words.append(make('span', 'sub', t('needSearch')));
       row.setAttribute('role', 'switch');
       row.setAttribute('aria-checked', String(on));
       rail.append(make('i'));
@@ -354,7 +353,7 @@ const TEXTS = {
       box.append(row);
     });
     get('pane-s').replaceChildren(box, make('p', 'box sub', t('safe')));
-    get('tab-s').querySelector('b').textContent = '\u2066' + data.v.filter(Boolean).length + ' / ' + FEATURES.length + '\u2069';
+    get('tab-s').querySelector('b').textContent = FEATURES.length > 1 ? '\u2066' + data.v.filter(Boolean).length + ' / ' + FEATURES.length + '\u2069' : t(data.v[0] ? 'isOn' : 'isOff');
   }
   let shown = 'p';
   function plus() {      // adds a number, so it is only over the list of people

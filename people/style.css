@@ -87,8 +87,8 @@ button:focus-visible{outline:2px solid var(--mark);outline-offset:-2px}
 button[aria-pressed=true]{color:var(--mark);border-color:var(--mark)}
 .switch{display:flex;align-items:center;gap:14px;min-height:70px;margin:0;padding:12px 14px;border:0;border-radius:0;text-align:start;background:none}
 .switch+.switch{border-top:1px solid var(--track)}
-.switch.changed:first-child{border-radius:16px 16px 0 0}
-.switch.changed:last-child{border-radius:0 0 16px 16px}
+.switch.changed:first-child{border-start-start-radius:16px;border-start-end-radius:16px}
+.switch.changed:last-child{border-end-start-radius:16px;border-end-end-radius:16px}
 .switch .sub{display:block;margin-top:2px}
 .toggle{flex:none;width:52px;height:30px;padding:3px;border-radius:15px;background:var(--label);transition:background .15s}
 .toggle i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
