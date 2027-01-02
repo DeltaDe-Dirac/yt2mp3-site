@@ -6,7 +6,11 @@ body{margin:0;padding:16px 16px 96px;font:16px/1.35 system-ui,sans-serif;color:v
 #sky{position:fixed;top:0;left:0;width:100%;z-index:-1;pointer-events:none}
 main{max-width:480px;margin:0 auto}
 .box{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:var(--panel)}
-#top{display:grid;grid-template-columns:132px 1fr;gap:4px 16px;align-items:center}
+#top{position:relative;display:grid;grid-template-columns:132px 1fr;gap:4px 16px;align-items:center}
+#theme{position:absolute;top:0;inset-inline-start:0;z-index:1;display:grid;place-items:center;width:44px;min-height:44px;margin:0;padding:0 0 6px;padding-inline-end:6px;border:0;color:var(--label);background:none}
+#theme svg{width:20px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#theme .moon{stroke:none}
+.dark #theme .sun,:root:not(.dark) #theme .moon{display:none}
 #gauge{position:relative;text-align:center}
 #gauge svg{display:block;width:100%}
 .track,#part{fill:none;stroke:var(--track);stroke-width:10;stroke-linecap:round}

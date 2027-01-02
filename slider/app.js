@@ -417,12 +417,15 @@ const TEXTS = {
   for (const el of [ui.left, knobs.start]) el.setAttribute('aria-label', text.start);
   for (const el of [ui.right, knobs.end]) el.setAttribute('aria-label', text.end);
 
+  // The admin can look at the other theme on this phone: the button in the dashboard keeps it here, for both pages.
+  const THEME = 'yt2mp3-theme';
+  const chosen = () => { try { const x = localStorage.getItem(THEME); return x === 'dark' || x === 'light' ? x : ''; } catch { return ''; } };
   if (inside) {
     app.ready();
     app.expand();
     if (app.disableVerticalSwipes) app.disableVerticalSwipes();
     const theme = () => {
-      const dark = app.colorScheme === 'dark';
+      const dark = (chosen() || app.colorScheme) === 'dark';
       document.documentElement.classList.toggle('dark', dark);
       if (app.isVersionAtLeast('6.1')) app.setBackgroundColor(dark ? '#151b33' : '#eaf5fd');
       if (app.isVersionAtLeast('6.9')) app.setHeaderColor(dark ? '#070a16' : '#a9d3f5');

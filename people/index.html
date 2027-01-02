@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; img-src https://i.ytimg.com; base-uri 'none'; form-action 'none'">
 <title>Dashboard</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -15,6 +15,7 @@
   <section id="person" hidden></section>
   <div id="lists">
   <section id="top" class="box">
+    <button id="theme" type="button" hidden><svg viewBox="-20 -20 40 40" aria-hidden="true"><path class="moon" d="M5-17A17 17 0 1 0 17 5A14 14 0 0 1 5-17Z"></path><g class="sun"><circle r="9"></circle><path d="M0-14V-19M0 14V19M-14 0H-19M14 0H19M-9.9-9.9L-13.4-13.4M9.9-9.9L13.4-13.4M-9.9 9.9L-13.4 13.4M9.9 9.9L13.4 13.4"></path></g></svg></button>
     <div id="gauge">
       <svg viewBox="-60 -60 120 120" aria-hidden="true">
         <path class="track" d="M-33.94 33.94A48 48 0 1 1 33.94 33.94"></path>
@@ -67,6 +68,6 @@
 <p id="status" role="status"></p>
 <footer hidden><button id="send"></button></footer>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

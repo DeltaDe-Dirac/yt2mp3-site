@@ -33,6 +33,9 @@ main{display:flex;flex-direction:column;max-width:480px;min-height:calc(var(--tg
 #disc{position:absolute;top:0;left:0;height:100%;touch-action:none;cursor:grab;will-change:transform}
 #label{fill:#0d1117;stroke:#0d1117;stroke-width:3}
 #notes{fill:none;stroke:#a3aebf;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+#moon{fill:#f4efd8;opacity:.55}
+#sun{fill:#f2a900;stroke:#f2a900;stroke-width:3;stroke-linecap:round;opacity:.7}
+.dark #sun,:root:not(.dark) #moon{display:none}
 #shade{fill:#0d1117;opacity:0}
 .fine #shade{opacity:.72}
 #dial text{text-anchor:middle;font-variant-numeric:tabular-nums;fill:var(--label)}
