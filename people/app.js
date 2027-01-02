@@ -183,6 +183,19 @@ const TEXTS = {
   const clock = (s, long) => [...(long ? [Math.floor(s / 3600)] : []), Math.floor(s / 60) % (long ? 60 : 1e9), s % 60].map(x => String(x).padStart(2, '0')).join(':');
   const fullDay = s => new Date(s * 1000).toLocaleDateString(lang, {day: 'numeric', month: 'long', year: 'numeric'});
 
+  function cover(video) {
+    const box = make('span', 'cover'), img = make('img');        // the notes stay if there is no picture
+    img.alt = '';
+    img.width = img.height = 48;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => img.remove());
+    img.addEventListener('load', () => { if (img.naturalWidth <= 120) img.remove(); });       // YouTube's grey stand-in for a deleted video
+    img.src = 'https://i.ytimg.com/vi/' + video + '/mqdefault.jpg';
+    box.append(icon('notes'), img);
+    return box;
+  }
+
   function history(number, i) {
     const box = make('div', 'box'), list = past[number] || [], top = data.h[i] ? data.h[i][0] : 0;
     const ask = (text, key) => button(t(text), () => leave('', [['past', number, key]]), 'ask');
@@ -197,7 +210,9 @@ const TEXTS = {
         const url = 'https://youtu.be/' + video, link = make('a', 'video');
         link.href = url;
         link.rel = 'noreferrer';
-        link.append(make('b', '', apart(title)), make('span', 'sub', '\u2066youtu.be/' + video + '\u2069'));
+        const words = make('span', 'words');
+        words.append(make('b', '', apart(title)), make('span', 'sub', '\u2066youtu.be/' + video + '\u2069'));
+        link.append(cover(video), words);
         link.addEventListener('click', e => { if (inside) { e.preventDefault(); app.openLink(url); } });       // the page stays open
         box.append(link);
       }
@@ -212,7 +227,8 @@ const TEXTS = {
     return box;
   }
 
-  const ICONS = {trash: 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5', undo: 'M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3'};
+  const ICONS = {notes: 'M9 17.5V6.5l10-2v11M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z',
+    trash: 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5', undo: 'M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3'};
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     svg.setAttribute('viewBox', '0 0 24 24');
