@@ -21,11 +21,13 @@ dl div:last-child{border:0}
 dt{font-size:14px;color:var(--label)}
 dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 #week{color:var(--num)}
-#tabs{display:flex;gap:6px;margin:0 0 10px;padding:5px;border-radius:16px;background:var(--panel)}
-#tabs button{flex:1 1 0;min-width:0;min-height:62px;margin:0;padding:6px 4px;border-color:transparent;font-size:13px;line-height:1.2;color:var(--label);background:none}
+#tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:6px;margin:0 0 10px;padding:5px;border-radius:16px;background:var(--panel)}
+#tabs button{min-height:62px;margin:0;padding:6px 4px;border-color:transparent;font-size:13px;line-height:1.2;color:var(--label);background:none}
 #tabs b{display:block;margin-top:3px;font-size:17px;color:var(--text)}
 #tabs [aria-selected=true]{color:var(--text);background:var(--field);border-color:var(--mark)}
 #tabs [aria-selected=true] b{color:var(--mark)}
+@media(max-width:400px){#tabs{gap:3px}#tabs button{padding:6px 2px;font-size:12px}}
+@media(max-width:340px){#tabs button{font-size:11px}}
 h3{margin:0 0 8px;font-size:16px}
 body.plus,body.back{padding-bottom:172px}
 #plus,#back{position:fixed;bottom:90px;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin:0;padding:0 0 4px;border-color:var(--mark);border-radius:50%;font-size:34px;line-height:1;color:var(--on);background:var(--go);filter:var(--halo)}
