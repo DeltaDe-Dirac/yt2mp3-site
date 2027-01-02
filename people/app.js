@@ -11,6 +11,8 @@ const TEXTS = {
     black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
     more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
     back: 'Back to the lists', earlier: 'Earlier', newest: 'To the latest', whole: 'Full track', piece: 'Part', trash: 'Remove {x}', keep: 'Keep {x}',
+    features: 'Features', search: 'Search by name', record: 'Saved searches', onAll: 'On for everyone', offAll: 'Off for everyone except you', willOn: 'will be switched on for everyone', willOff: 'will be switched off for everyone except you',
+    needSearch: 'Without search by name there is nothing to save.', safe: 'Switching off only hides a feature from people. Nothing saved is erased: switch it on and everything is back.',
     leave: 'Close without applying the changes?', send: 'Apply changes: {n}', none: 'No changes yet', badNumber: 'This does not look like a phone number.', twice: 'This number is already on the list.', many: 'Up to {n} changes at a time. Apply these first.',
     full: 'These do not all fit in one go. Apply the earlier changes first, then add this one.', long: 'This name is too long. Make it shorter.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
@@ -22,6 +24,8 @@ const TEXTS = {
     black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
     more: 'Следующие строки', first: 'К первым строкам', rows: 'Строки {a}–{b} из {z}', cancelLink: 'Отменить ссылку', linked: 'есть ссылка', willUnlink: 'ссылка будет отменена', willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
     back: 'Назад к спискам', earlier: 'Раньше', newest: 'К последним', whole: 'Полный трек', piece: 'Часть', trash: 'Убрать: {x}', keep: 'Оставить: {x}',
+    features: 'Функции', search: 'Поиск по названию', record: 'Запись поисков', onAll: 'Включено для всех', offAll: 'Выключено для всех, кроме вас', willOn: 'включится для всех', willOff: 'выключится для всех, кроме вас',
+    needSearch: 'Без поиска по названию записывать нечего.', safe: 'Выключенная функция просто пропадает у людей. Сохранённое не стирается: включите её, и всё вернётся.',
     leave: 'Закрыть, не применяя изменения?', send: 'Применить изменения: {n}', none: 'Изменений пока нет', badNumber: 'Это не похоже на номер телефона.', twice: 'Этот номер уже в списке.', many: 'За один раз до {n} изменений. Сначала примените эти.',
     full: 'Это уже не помещается вместе с остальными. Сначала примените прежние изменения, потом добавьте это.', long: 'Имя слишком длинное. Сократите его.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
@@ -33,6 +37,8 @@ const TEXTS = {
     black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
     more: 'השורות הבאות', first: 'חזרה לשורות הראשונות', rows: 'שורות {a}–{b} מתוך {z}', cancelLink: 'ביטול הקישור', linked: 'יש קישור', willUnlink: 'הקישור יבוטל', willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
     back: 'חזרה לרשימות', earlier: 'מוקדם יותר', newest: 'אל האחרונות', whole: 'הקובץ המלא', piece: 'קטע', trash: 'הסרה: {x}', keep: 'להשאיר: {x}',
+    features: 'אפשרויות', search: 'חיפוש לפי שם', record: 'שמירת חיפושים', onAll: 'פועל אצל כולם', offAll: 'כבוי אצל כולם חוץ ממך', willOn: 'יופעל אצל כולם', willOff: 'יכובה אצל כולם חוץ ממך',
+    needSearch: 'בלי חיפוש לפי שם אין מה לשמור.', safe: 'כיבוי רק מסתיר את האפשרות מהאנשים. מה שנשמר לא נמחק: הפעילו שוב והכול חוזר.',
     leave: 'לסגור בלי להחיל את השינויים?', send: 'החלת שינויים: {n}', none: 'אין עדיין שינויים', badNumber: 'זה לא נראה כמו מספר טלפון.', twice: 'המספר כבר ברשימה.', many: 'עד {n} שינויים בבת אחת. החילו קודם את אלה.',
     full: 'זה כבר לא נכנס יחד עם השאר. החילו קודם את השינויים הקודמים ואז הוסיפו את זה.', long: 'השם ארוך מדי. קצרו אותו.',
     sent: 'נשלח לבוט.', failed: 'לא נשלח. סגרו את הדף ופתחו אותו שוב מהכפתור בבוט.',
@@ -81,7 +87,7 @@ const TEXTS = {
   get('name').placeholder = t('name');
 
   const data = await read();
-  const changes = {add: new Map(), note: new Map(), link: new Set(), unlink: new Set(), del: new Set(), free: new Set()};
+  const changes = {add: new Map(), note: new Map(), link: new Set(), unlink: new Set(), del: new Set(), free: new Set(), set: new Map()};
   let open = '', sent = false, note = '';
   const total = () => Object.values(changes).reduce((n, c) => n + c.size, 0);
 
@@ -107,11 +113,12 @@ const TEXTS = {
 
   const list = () => [...[...changes.add].map(([number, {name, link}]) => ['add', number, name, link]),
     ...[...changes.note].map(([number, name]) => ['note', number, name]),
+    ...[...changes.set].map(([place, on]) => ['set', place, on]),
     ...['link', 'unlink', 'del', 'free'].flatMap(k => [...changes[k]].map(x => [k, x]))];
 
   // The same packing is read by the bot, panel.py. Latin, Russian and Hebrew letters take one byte each.
   const LETTERS = [...Array(64).keys()].map(i => String.fromCharCode(0x410 + i)).join('') + 'Ёё' + [...Array(27).keys()].map(i => String.fromCharCode(0x5D0 + i)).join('');
-  const KINDS = {add: 1, note: 2, del: 3, link: 4, unlink: 5, free: 6, turn: 7, past: 8};
+  const KINDS = {add: 1, note: 2, del: 3, link: 4, unlink: 5, free: 6, turn: 7, past: 8, set: 9};
   function pack(rows) {
     const out = [];
     const number = (x, n) => { for (let i = n - 1; i >= 0; i--) out.push(Number(BigInt(x) >> BigInt(8 * i) & 255n)); };
@@ -133,6 +140,7 @@ const TEXTS = {
       else {
         out.push(KINDS[kind]);
         if (kind === 'turn') { out.push('pxq'.indexOf(x)); number(name, 2); }
+        else if (kind === 'set') out.push(x, name ? 1 : 0);
         else if (kind === 'past') { number(x, 5); number(name, 5); }
         else number(x, 5);
       }
@@ -328,6 +336,26 @@ const TEXTS = {
 
   // Three tabs, each with its own table. Changes wait in all of them until they are applied together.
   const TABS = {p: [0, ['who', 'inWeek', 'inAll', '']], x: [2, ['who', 'lastOne', '']], q: [3, ['who', 'times', 'lastOne']]};
+  // What the admin can switch off for everyone else, in the order of the bot's features.py. A bot without switches sends no v: then there is no such tab.
+  const FEATURES = Array.isArray(data && data.v) ? ['search', 'record'].slice(0, data.v.length) : [];
+  const SHOWN = [...Object.keys(TABS), ...(FEATURES.length ? ['s'] : [])];
+  const turned = i => changes.set.has(i) ? changes.set.get(i) : Boolean(data.v[i]);
+  function switches() {
+    const box = make('div', 'box sheet');
+    FEATURES.forEach((name, i) => {
+      const on = turned(i), waits = changes.set.has(i), row = button('', () => change(() => waits ? changes.set.delete(i) : changes.set.set(i, !on), !waits), 'switch' + (waits ? ' changed' : ''));
+      const words = make('span', 'words'), rail = make('span', 'toggle');
+      words.append(make('b', '', t(name)), make('span', waits ? 'mark' : 'sub', t(waits ? on ? 'willOn' : 'willOff' : on ? 'onAll' : 'offAll')));
+      if (name === 'record' && on && !turned(0)) words.append(make('span', 'sub', t('needSearch')));
+      row.setAttribute('role', 'switch');
+      row.setAttribute('aria-checked', String(on));
+      rail.append(make('i'));
+      row.append(words, rail);
+      box.append(row);
+    });
+    get('pane-s').replaceChildren(box, make('p', 'box sub', t('safe')));
+    get('tab-s').querySelector('b').textContent = '\u2066' + data.v.filter(Boolean).length + ' / ' + FEATURES.length + '\u2069';
+  }
   let shown = 'p';
   function plus() {      // adds a number, so it is only over the list of people
     get('plus').hidden = shown !== 'p' || Boolean(open) || sent;
@@ -338,27 +366,29 @@ const TEXTS = {
   function show(tab) {
     shown = tab;
     plus();
-    for (const k of Object.keys(TABS)) {
+    for (const k of SHOWN) {
       get('tab-' + k).setAttribute('aria-selected', String(k === tab));
       get('tab-' + k).tabIndex = k === tab ? 0 : -1;
       get('pane-' + k).hidden = k !== tab;
     }
   }
   function tabs() {
-    const names = Object.keys(TABS);
-    names.forEach((k, i) => {
-      const [total, columns] = TABS[k], row = make('tr'), here = Array.isArray(data.o) ? data.o[i] : 0;
-      row.append(...columns.map(c => make('th', '', c && t(c))));
-      get('pane-' + k).querySelector('thead').append(row);
-      get('tab-' + k).querySelector('b').textContent = data.k[total];
+    SHOWN.forEach((k, i) => {
+      get('tab-' + k).hidden = false;
       get('tab-' + k).addEventListener('click', () => show(k));
       get('tab-' + k).addEventListener('keydown', e => {
         const step = {ArrowRight: 1, ArrowLeft: -1}[e.key];
         if (!step) return;
-        const next = names[(i + (lang === 'he' ? -step : step) + 3) % 3];
+        const next = SHOWN[(i + (lang === 'he' ? -step : step) + SHOWN.length) % SHOWN.length];
         show(next);
         get('tab-' + next).focus();
       });
+    });
+    Object.keys(TABS).forEach((k, i) => {
+      const [total, columns] = TABS[k], row = make('tr'), here = Array.isArray(data.o) ? data.o[i] : 0;
+      row.append(...columns.map(c => make('th', '', c && t(c))));
+      get('pane-' + k).querySelector('thead').append(row);
+      get('tab-' + k).querySelector('b').textContent = data.k[total];
       // A long list does not fit in one address: the bot answers with a new button for the next rows of this tab.
       const end = here + data[k].length, pager = get('pane-' + k).querySelector('.pager');
       if (!Array.isArray(data.o) || (!here && end >= data.k[total])) return;
@@ -367,7 +397,7 @@ const TEXTS = {
       if (here) pager.append(button(t('first'), () => leave('from:' + k + ':0', [['turn', k, 0]])));
       pager.hidden = false;
     });
-    show(Object.hasOwn(TABS, data.g || '') ? data.g : 'p');
+    show(SHOWN.includes(data.g) ? data.g : 'p');
   }
 
   function draw() {
@@ -403,6 +433,7 @@ const TEXTS = {
     fill('q', data.q.map(([id, name, nick, number, last, count, first]) => line('', [
       ['', ...at(id, name, nick, number), ...(first < last ? [make('span', 'sub', t('firstOne', {d: day(first)}))] : [])],
       ['count', count], ['date', day(last), make('span', 'sub', hour(last))]])), t('empty'));
+    if (FEATURES.length) switches();
     const one = data.p.find(p => p[0] === open);
     get('person').replaceChildren(...(one ? personPage(one) : []));
     get('person').hidden = !one;
