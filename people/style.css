@@ -85,17 +85,14 @@ button,input:not([type=checkbox]){display:block;width:100%;min-height:46px;margi
 input:focus{outline:2px solid var(--mark)}
 button:focus-visible{outline:2px solid var(--mark);outline-offset:-2px}
 button[aria-pressed=true]{color:var(--mark);border-color:var(--mark)}
-.switch{display:flex;align-items:center;gap:14px;min-height:70px;margin:0;padding:12px 14px;border:0;border-radius:0;text-align:start;background:none}
-.switch+.switch{border-top:1px solid var(--track)}
-.switch.changed:first-child{border-start-start-radius:16px;border-start-end-radius:16px}
-.switch.changed:last-child{border-end-start-radius:16px;border-end-end-radius:16px}
-.switch .sub{display:block;margin-top:2px}
+.switch{display:flex;align-items:flex-start;gap:14px;margin:0 0 10px;padding:14px;border:0;border-radius:16px;text-align:start;background:var(--panel)}
+.switch .sub,.about{display:block}
+.about{margin:4px 0 8px;font-size:14px;line-height:1.4}
 .toggle{flex:none;width:52px;height:30px;padding:3px;border-radius:15px;background:var(--label);transition:background .15s}
 .toggle i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
 [aria-checked=true] .toggle{background:var(--go);box-shadow:0 0 0 1px var(--mark)}
 [aria-checked=true] .toggle i{transform:translateX(22px)}
 [dir=rtl] [aria-checked=true] .toggle i{transform:translateX(-22px)}
-p.box{line-height:1.4}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-size:14px}
 .check input{width:22px;height:22px;accent-color:var(--mark)}
 #status{max-width:480px;margin:8px auto;font-size:14px;text-align:center;color:var(--text)}
