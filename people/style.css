@@ -56,6 +56,12 @@ td .sub{display:block;overflow-wrap:anywhere}
 .none{margin:0;padding:14px}
 .date{font-size:14px;white-space:nowrap}
 #pane-x .act{width:1%}
+.stop td{padding-top:0;border-top:0}
+.stop div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stop .red{font-size:14px;font-weight:600}
+.stop .mark{margin:0}
+.stop button{width:auto;min-height:44px;margin:0;padding:4px 14px;font-size:14px}
+@media(max-width:340px){.stop div{gap:6px}.stop button{padding:4px 8px;font-size:13px}.stop .red{font-size:13px}}
 .act button{min-height:38px;margin:0;padding:4px 10px;font-size:13px}
 .person .line{cursor:pointer}
 .person .line td:first-child{padding:0}

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; img-src https://i.ytimg.com; base-uri 'none'; form-action 'none'">
 <title>Dashboard</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -32,8 +32,9 @@
   </section>
   <div id="tabs" role="tablist">
     <button id="tab-p" type="button" role="tab" aria-controls="pane-p"><span data-t="people"></span><b></b></button>
-    <button id="tab-x" type="button" role="tab" aria-controls="pane-x"><span data-t="black"></span><b></b></button>
-    <button id="tab-q" type="button" role="tab" aria-controls="pane-q"><span data-t="tried"></span><b></b></button>
+    <button id="tab-x" type="button" role="tab" aria-controls="pane-x" hidden><span data-t="black"></span><b></b></button>
+    <button id="tab-q" type="button" role="tab" aria-controls="pane-q" hidden><span data-t="tried"></span><b></b></button>
+    <button id="tab-d" type="button" role="tab" aria-controls="pane-d" hidden><span data-t="access"></span><b></b></button>
     <button id="tab-s" type="button" role="tab" aria-controls="pane-s" hidden><span data-t="features"></span><b></b></button>
   </div>
   <section id="pane-p" class="pane" role="tabpanel" aria-labelledby="tab-p" hidden>
@@ -45,6 +46,10 @@
     <div class="box pager" hidden></div>
   </section>
   <section id="pane-q" class="pane" role="tabpanel" aria-labelledby="tab-q" hidden>
+    <div class="box sheet"><table><thead></thead></table><p class="sub none"></p></div>
+    <div class="box pager" hidden></div>
+  </section>
+  <section id="pane-d" class="pane" role="tabpanel" aria-labelledby="tab-d" hidden>
     <div class="box sheet"><table><thead></thead></table><p class="sub none"></p></div>
     <div class="box pager" hidden></div>
   </section>
@@ -68,6 +73,6 @@
 <p id="status" role="status"></p>
 <footer hidden><button id="send"></button></footer>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

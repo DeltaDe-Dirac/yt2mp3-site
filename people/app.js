@@ -8,7 +8,7 @@ const TEXTS = {
     people: 'Users', nobody: 'Nobody yet. Add the first number with the plus.', shut: 'Close', you: 'Admin', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
     add: 'Add a number', name: 'Name or note', withLink: 'Also make a personal link', addButton: 'Add to the list',
     saveNote: 'Change the name', link: 'Make a personal link', remove: 'Remove', undo: 'Undo', free: 'Unblock',
-    black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
+    access: 'Access', stopped: 'Blocked', black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
     more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
     back: 'Back to the lists', earlier: 'Earlier', newest: 'To the latest', whole: 'Full track', piece: 'Part', trash: 'Remove {x}', keep: 'Keep {x}',
     features: 'Features', onAll: 'On for everyone', offAll: 'Off for everyone except you', willOn: 'will be switched on for everyone', willOff: 'will be switched off for everyone except you',
@@ -20,7 +20,7 @@ const TEXTS = {
     people: 'Пользователи', nobody: 'Пока никого. Добавьте первый номер плюсом.', shut: 'Закрыть', you: 'Админ', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
     add: 'Добавить номер', name: 'Имя или заметка', withLink: 'Сразу сделать личную ссылку', addButton: 'Добавить в список',
     saveNote: 'Изменить имя', link: 'Сделать личную ссылку', remove: 'Убрать', undo: 'Отменить', free: 'Разблокировать',
-    black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
+    access: 'Доступ', stopped: 'Заблокирован', black: 'Чёрный список', tried: 'Нет доступа', empty: 'Пусто.', who: 'Кто', inWeek: '7 дней', inAll: 'Всего', times: 'Раз', lastOne: 'Последний', firstOne: 'первый {d}',
     more: 'Следующие строки', first: 'К первым строкам', rows: 'Строки {a}–{b} из {z}', cancelLink: 'Отменить ссылку', linked: 'есть ссылка', willUnlink: 'ссылка будет отменена', willAdd: 'будет добавлен', willAddLink: 'будет добавлен, со ссылкой', willNote: 'новое имя: {x}', willLink: 'ссылка придёт в чат', willRemove: 'будет убран и потеряет доступ', willFree: 'будет разблокирован',
     back: 'Назад к спискам', earlier: 'Раньше', newest: 'К последним', whole: 'Полный трек', piece: 'Часть', trash: 'Убрать: {x}', keep: 'Оставить: {x}',
     features: 'Функции', onAll: 'Включено для всех', offAll: 'Выключено для всех, кроме вас', willOn: 'включится для всех', willOff: 'выключится для всех, кроме вас',
@@ -32,7 +32,7 @@ const TEXTS = {
     people: 'משתמשים', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון בכפתור הפלוס.', shut: 'סגירה', you: 'מנהל', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
     add: 'הוספת מספר', name: 'שם או הערה', withLink: 'ליצור גם קישור אישי', addButton: 'הוספה לרשימה',
     saveNote: 'שינוי השם', link: 'יצירת קישור אישי', remove: 'הסרה', undo: 'ביטול', free: 'שחרור מחסימה',
-    black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
+    access: 'גישה', stopped: 'חסום', black: 'רשימה שחורה', tried: 'אין גישה', empty: 'ריק.', who: 'מי', inWeek: '7 ימים', inAll: 'סך הכול', times: 'פעמים', lastOne: 'אחרון', firstOne: 'ראשון {d}',
     more: 'השורות הבאות', first: 'חזרה לשורות הראשונות', rows: 'שורות {a}–{b} מתוך {z}', cancelLink: 'ביטול הקישור', linked: 'יש קישור', willUnlink: 'הקישור יבוטל', willAdd: 'יתווסף', willAddLink: 'יתווסף, עם קישור', willNote: 'שם חדש: {x}', willLink: 'הקישור יגיע לצ׳אט', willRemove: 'יוסר ויאבד גישה', willFree: 'ישוחרר מחסימה',
     back: 'חזרה לרשימות', earlier: 'מוקדם יותר', newest: 'אל האחרונות', whole: 'הקובץ המלא', piece: 'קטע', trash: 'הסרה: {x}', keep: 'להשאיר: {x}',
     features: 'אפשרויות', onAll: 'פועל אצל כולם', offAll: 'כבוי אצל כולם חוץ ממך', willOn: 'יופעל אצל כולם', willOff: 'יכובה אצל כולם חוץ ממך',
@@ -79,7 +79,7 @@ const CARDS = [
         Object.assign(d, {k: [d.p.length, d.p.filter(p => p[2]).length, d.x.length, d.q.length], w: [sum(3, d.a[0]), sum(4, d.a[1])],
           b: Math.max(0, ...d.p.map(p => p[3])), o: 0, e: rows, z: rows, q: d.q.map(([name, nick, number, count, last]) => ['', name, nick, number, last, count, last])});
       }
-      return Array.isArray(d.p) && Array.isArray(d.x) && Array.isArray(d.q) && typeof d.n === 'string' ? d : null;
+      return Array.isArray(d.p) && (Array.isArray(d.d) || Array.isArray(d.x) && Array.isArray(d.q)) && typeof d.n === 'string' ? d : null;
     } catch { return null; }
   }
 
@@ -142,7 +142,7 @@ const CARDS = [
       } else if (kind === 'note') named(kind, 0, () => number(x, 5), name);
       else {
         out.push(KINDS[kind]);
-        if (kind === 'turn') { out.push('pxq'.indexOf(x)); number(name, 2); }
+        if (kind === 'turn') { out.push('pxqd'.indexOf(x)); number(name, 2); }
         else if (kind === 'set') out.push(x, name ? 1 : 0);
         else if (kind === 'past') { number(x, 5); number(name, 5); }
         else number(x, 5);
@@ -337,8 +337,11 @@ const CARDS = [
 
   const hour = s => new Date(s * 1000).toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
 
-  // Three tabs, each with its own table. Changes wait in all of them until they are applied together.
-  const TABS = {p: [0, ['who', 'inWeek', 'inAll', '']], x: [2, ['who', 'lastOne', '']], q: [3, ['who', 'times', 'lastOne']]};
+  // The tabs with a table. Changes wait in all of them until they are applied together.
+  // d: who came without access. The bot of the previous version sends two lists instead, x: the blocked ones, q: who tried.
+  const TABS = {p: [0, ['who', 'inWeek', 'inAll', '']],
+    ...(data && data.d ? {d: [3, ['who', 'times', 'lastOne']]} : {x: [2, ['who', 'lastOne', '']], q: [3, ['who', 'times', 'lastOne']]})};
+  const share = (n, all) => '\u2066' + n + ' / ' + all + '\u2069';
   // The switches of the admin, in the order of NAMES in the bot's features.py. A bot without switches sends no v: then there is no such tab.
   const FEATURES = CARDS.slice(0, Array.isArray(data && data.v) ? data.v.length : 0);
   const SHOWN = [...Object.keys(TABS), ...(FEATURES.length ? ['s'] : [])];
@@ -354,7 +357,7 @@ const CARDS = [
       card.append(text, rail);
       return card;
     }));
-    get('tab-s').querySelector('b').textContent = '\u2066' + FEATURES.filter((_, i) => data.v[i]).length + ' / ' + FEATURES.length + '\u2069';
+    get('tab-s').querySelector('b').textContent = share(FEATURES.filter((_, i) => data.v[i]).length, FEATURES.length);
   }
   let shown = 'p';
   function plus() {      // adds a number, so it is only over the list of people
@@ -388,7 +391,7 @@ const CARDS = [
       const [total, columns] = TABS[k], row = make('tr'), here = Array.isArray(data.o) ? data.o[i] : 0;
       row.append(...columns.map(c => make('th', '', c && t(c))));
       get('pane-' + k).querySelector('thead').append(row);
-      get('tab-' + k).querySelector('b').textContent = data.k[total];
+      get('tab-' + k).querySelector('b').textContent = k === 'd' ? share(data.k[2], data.k[3]) : data.k[total];      // blocked / all of them
       // A long list does not fit in one address: the bot answers with a new button for the next rows of this tab.
       const end = here + data[k].length, pager = get('pane-' + k).querySelector('.pager');
       if (!Array.isArray(data.o) || (!here && end >= data.k[total])) return;
@@ -425,14 +428,26 @@ const CARDS = [
       none.textContent = empty;
     };
     fill('p', [...fresh, ...data.p.map(p => person(p, most))], t('nobody'));
-    fill('x', data.x.map(([id, name, nick, number, last]) => {
+    const tried = ([id, name, nick, number, last, count, first], ...more) => [
+      ['', ...at(id, name, nick, number), ...(first && first < last ? [make('span', 'sub', t('firstOne', {d: day(first)}))] : [])],
+      ['count', count ?? '–'], ['date', ...(last ? [day(last), make('span', 'sub', hour(last))] : ['–'])], ...more];
+    if (data.d) fill('d', data.d.map(x => {
+      const [id] = x, on = changes.free.has(id), body = line(on ? 'changed' : '', tried(x));
+      if (!x[7]) return body;
+      const row = make('tr', 'stop'), cell = make('td'), box = make('div');       // a line of its own: the button does not squeeze the numbers
+      cell.colSpan = 3;
+      box.append(make('span', on ? 'mark' : 'red', t(on ? 'willFree' : 'stopped')), button(t(on ? 'undo' : 'free'), () => change(() => on ? changes.free.delete(id) : changes.free.add(id), !on)));
+      cell.append(box);
+      row.append(cell);
+      body.append(row);
+      return body;
+    }), t('empty'));
+    else fill('x', data.x.map(([id, name, nick, number, last]) => {
       const on = changes.free.has(id);
       return line(on ? 'changed' : '', [['', ...at(id, name, nick, number), ...(on ? [make('span', 'mark', t('willFree'))] : [])], ['date', last ? day(last) : ''],
         ['act', button(t(on ? 'undo' : 'free'), () => change(() => on ? changes.free.delete(id) : changes.free.add(id), !on))]]);
     }), t('empty'));
-    fill('q', data.q.map(([id, name, nick, number, last, count, first]) => line('', [
-      ['', ...at(id, name, nick, number), ...(first < last ? [make('span', 'sub', t('firstOne', {d: day(first)}))] : [])],
-      ['count', count], ['date', day(last), make('span', 'sub', hour(last))]])), t('empty'));
+    if (data.q) fill('q', data.q.map(x => line('', tried(x))), t('empty'));
     if (FEATURES.length) switches();
     const one = data.p.find(p => p[0] === open);
     get('person').replaceChildren(...(one ? personPage(one) : []));
