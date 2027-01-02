@@ -1,5 +1,5 @@
-:root{--bg:#eaf5fd;--hole:#fff;--field:#fff;--panel:#f1f5f4d9;--plate:#f1f5f4;--track:#d6dfdb;--text:#15201c;--label:#56645f;--mark:#0b9a62;--five:#d23b3b;--num:#bc8200;--go:#0b9a62;--on:#fff;--halo:none;--soft:0;--shine:none;--glow5:none;--glowN:none}
-.dark{--bg:#151b33;--hole:#12161c;--field:#1a2028;--panel:transparent;--plate:#1a2028;--track:#2c3541;--text:#f3f6f9;--label:#a3aebf;--mark:#3dff8f;--five:#ff3b5c;--num:#fff03a;--go:#15251e;--on:#3dff8f;--halo:drop-shadow(0 0 5px #3dff8f80);--soft:.2;--shine:0 0 8px #3dff8f80;--glow5:drop-shadow(0 0 3px #ff3b5cb0);--glowN:drop-shadow(0 0 4px #fff03a90)}
+:root{--bg:#eaf5fd;--hole:#fff;--field:#fff;--panel:#f1f5f4d9;--plate:#f1f5f4;--track:#d6dfdb;--text:#15201c;--label:#56645f;--mark:#0b9a62;--five:#d23b3b;--num:#8a6000;--go:#0b9a62;--on:#fff;--halo:none;--soft:0;--shine:none;--glow5:none;--glowN:none}
+.dark{--bg:#151b33;--hole:#12161c;--field:#1a2028;--panel:transparent;--plate:#1a2028;--track:#2c3541;--text:#f3f6f9;--label:#a3aebf;--mark:#3dff8f;--five:#ff3b5c;--num:#fff03a;--go:#15251e;--on:#3dff8f;--halo:drop-shadow(0 0 5px #3dff8f80);--soft:.2;--shine:0 0 8px #3dff8f80;--glow5:drop-shadow(0 0 3px #ff3b5cb0);--glowN:0 0 9px #fff03a90}
 *{box-sizing:border-box}
 body{--foot:max(16px,8px + env(safe-area-inset-bottom,0px),8px + var(--tg-safe-area-inset-bottom,0px));margin:0;padding:16px 16px var(--foot);font:16px system-ui,sans-serif;text-align:center;color:var(--text);background:var(--bg);-webkit-user-select:none;user-select:none}
 #sky{position:fixed;top:0;left:0;width:100%;z-index:-1;pointer-events:none}
@@ -12,6 +12,7 @@ main{display:flex;flex-direction:column;max-width:480px;min-height:calc(var(--tg
 .times input{background:var(--field);-webkit-user-select:text;user-select:text}
 .times input:focus{outline:2px solid var(--mark)}
 .times input:disabled{opacity:.6}
+#length{color:var(--num);text-shadow:var(--glowN)}
 .dot{display:inline-block;width:11px;height:11px;margin:0 6px;border:3px solid var(--mark);border-radius:50%;background:var(--mark);vertical-align:-1px}
 .dot.hollow{background:transparent}
 .times,#bar,#dial,.times input{direction:ltr}
@@ -30,12 +31,14 @@ main{display:flex;flex-direction:column;max-width:480px;min-height:calc(var(--tg
 #face,#disc{display:block;width:100%}
 #face{will-change:transform}
 #disc{position:absolute;top:0;left:0;height:100%;touch-action:none;cursor:grab;will-change:transform}
-#moon{fill:#f4efd8;filter:drop-shadow(0 0 4px #f4efd880)}
-#sun{fill:#f2a900;stroke:#f2a900;stroke-width:3;stroke-linecap:round}
-.dark #sun,:root:not(.dark) #moon{display:none}
+#label{fill:#0d1117;stroke:#0d1117;stroke-width:3}
+#notes{fill:none;stroke:#a3aebf;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+#shade{fill:#0d1117;opacity:0}
+.fine #shade{opacity:.72}
 #dial text{text-anchor:middle;font-variant-numeric:tabular-nums;fill:var(--label)}
 #plate{fill:var(--plate)}
-#dial #marks text{font-size:15px;font-weight:700;fill:var(--num);filter:var(--glowN)}
+#dial #song{font-size:17px;font-weight:700;fill:var(--text)}
+#artist{font-size:14px}
 #marks path{stroke:var(--label);stroke-width:1.5;opacity:.6}
 #marks .five{stroke:var(--five);stroke-width:2.5;opacity:1;filter:var(--glow5)}
 .track{fill:none;stroke:var(--track);stroke-width:22;stroke-linecap:round}
@@ -45,9 +48,8 @@ main{display:flex;flex-direction:column;max-width:480px;min-height:calc(var(--tg
 #knobEnd circle{fill:var(--plate);stroke:var(--mark);stroke-width:5}
 .knob .halo,#knobStart .halo,#knobEnd .halo{fill:var(--mark);stroke:none;opacity:var(--soft)}
 .fine .knob .halo{opacity:.35}
-.fine #middle{fill:var(--mark)!important}
 .knob:focus-visible circle:not(.halo){stroke:var(--text);stroke-width:3}
-#dial #middle{font-size:25px;font-weight:700;fill:var(--text)}
+#dial #middle{font-size:34px;font-weight:700;fill:#3dff8f}      /* always on the dark shade */
 p{margin:12px 0 8px;font-size:14px;min-height:2.6em;color:var(--label)}
 button{display:block;width:100%;min-height:46px;padding:4px;border:1px solid var(--track);border-radius:12px;font:inherit;color:inherit;background:var(--hole)}
 #full[aria-pressed=true]{color:var(--mark);border-color:var(--mark)}

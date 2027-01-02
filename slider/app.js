@@ -1,7 +1,8 @@
 'use strict';
 // Selects a time range and hands it to the bot. The button under the bot's card cannot use Telegram.WebApp.sendData,
 // so the page opens a link to the bot (b) with the range inside.
-// The page gets only a duration (d), a one-time code (j) and the bot's public name; the bot re-checks the range and the code.
+// The page gets a duration (d), a one-time code (j) and the bot's public name; the bot re-checks the range and the code.
+// After # come the video's ID, the title and the artist (p): a browser does not send that part to the page's server.
 const TEXTS = {
   en: {title: 'Choose a part', start: 'Start', length: 'Length', end: 'End', full: 'Full track', convert: 'Convert',
     near: 'A part is at least 10 seconds',
@@ -84,7 +85,7 @@ const TEXTS = {
     for (const name of ['start', 'end'])
       knobs[name].firstElementChild.setAttribute('r', held[name] && held[name].fine ? 34 : 22);
     get('dial').classList.toggle('fine', Boolean(fine));
-    get('middle').textContent = fine ? show(now(fine)) : show(b - a);      // in fine mode: the time of the edge being moved
+    get('middle').textContent = fine ? show(now(fine)) : '';      // over the cover: the time of the edge being moved
     if (disc.lastElementChild !== knobs[active]) disc.appendChild(knobs[active]);    // the circle in use is on top
     get('full').setAttribute('aria-pressed', String(full));
     get('full').disabled = off || short;
@@ -277,12 +278,43 @@ const TEXTS = {
     el.setAttribute('transform', 'rotate(' + (270 * i / MARKS - 45) + ')');
     get('marks').appendChild(el);
   }
-  for (const [part, x, y] of [[0, -38, 132], [.25, -82, -30], [.5, 0, -94], [.75, 82, -30], [1, 38, 132]]) {
-    const el = document.createElementNS(SVG, 'text');
-    el.setAttribute('x', x);
-    el.setAttribute('y', y);
-    el.textContent = show(Math.round(duration * part));
-    get('marks').appendChild(el);
+
+  // The song on the disc. All of it is optional: a button sent before has no p, and then only the notes are there.
+  function song() {
+    const packed = /[#&?]p=([A-Za-z0-9_-]+)/.exec(location.hash);
+    try {
+      const bytes = Uint8Array.from(atob(packed[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes)).map(x => typeof x === 'string' ? x : '');
+    } catch { return []; }
+  }
+  // One line inside the disc: first a smaller letter, then without what stands in brackets, then a shorter text.
+  // Plain text only, it comes from YouTube.
+  function line(id, words, sizes, room) {
+    const el = get(id), whole = words.replace(/\s+/g, ' ').trim(), name = whole.replace(/(\S)\s*[([【|].*$/, '$1');
+    const rtl = /^[^\p{L}]*[\p{Script=Hebrew}\p{Script=Arabic}]/u.test(whole);
+    el.setAttribute('direction', rtl ? 'rtl' : 'ltr');
+    for (const text of new Set([whole, name])) for (const size of sizes) {
+      el.textContent = text;
+      el.style.fontSize = size + 'px';
+      if (el.getComputedTextLength() <= room) return;
+    }
+    const letters = Array.from(name);
+    while (letters.length && el.getComputedTextLength() > room) {
+      letters.pop();
+      el.textContent = letters.join('').replace(/[\s\-–—|:,([]+$/, '') + '…';
+    }
+  }
+  function cover(id, names) {
+    if (!names.length) return;
+    const url = 'https://i.ytimg.com/vi/' + id + '/' + names[0] + '.jpg', img = new Image();
+    img.addEventListener('error', () => cover(id, names.slice(1)));
+    img.addEventListener('load', () => {
+      if (img.naturalWidth <= 120) return cover(id, names.slice(1));      // YouTube's grey stand-in
+      const el = document.createElementNS(SVG, 'image');
+      for (const [k, v] of Object.entries({href: url, x: -84, y: -104, width: 168, height: 168, preserveAspectRatio: 'xMidYMid slice'})) el.setAttribute(k, v);
+      get('cover').replaceChildren(el);
+    });
+    img.src = url;
   }
 
   // Telegram for Android minimizes the page as soon as it opens the bot's chat, and a minimized page cannot close itself.
@@ -385,4 +417,8 @@ const TEXTS = {
   }
   draw();
   paint();
+  const [video = '', title = '', artist = ''] = song();
+  line('song', title, [17, 15.5, 14], 146);
+  line('artist', artist, [14, 13], 146);
+  if (/^[A-Za-z0-9_-]{11}$/.test(video)) cover(video, ['hq720', 'mqdefault']);
 })();
