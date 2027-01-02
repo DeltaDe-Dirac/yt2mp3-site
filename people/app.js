@@ -153,7 +153,8 @@ const TEXTS = {
 
   // What the page has already shown of everybody's conversions stays in this phone's browser storage, so the bot sends only what is missing.
   // {number: [[key, video, title, length, from, to, key of the next older one or 0], …]}, newest first. The key is the time in seconds;
-  // conversions made before the bot kept the time have small keys. Without storage the page shows only what came in the address.
+  // conversions made before the bot kept the time have small keys. Those are not taken from the storage: the bot has found their time since,
+  // so the same conversion would stand there twice. Without storage the page shows only what came in the address.
   const DATED = 1e9, FIRST_DAY = new Date(2027, 0, 1, 12) / 1000, KEPT = 2000, STORE = 'yt2mp3-history:' + bot.toLowerCase();
   let past = {};
   function keep() {
@@ -171,7 +172,7 @@ const TEXTS = {
         for (const [from, to, ago] of rows) fresh.push([ago < 0 ? -ago : data.t - ago, video, String(title), length, from, to, 0]);
       }
       fresh.forEach((x, n) => { x[6] = n + 1 < fresh.length ? fresh[n + 1][0] : next; });
-      const all = new Map((Array.isArray(past[number]) ? past[number] : []).filter(x => x[0] <= top).map(x => [x[0], x]));
+      const all = new Map((Array.isArray(past[number]) ? past[number] : []).filter(x => x[0] >= DATED && x[0] <= top).map(x => [x[0], x]));
       if (before && all.has(before)) all.get(before)[6] = fresh.length ? fresh[0][0] : next;
       for (const x of fresh) all.set(x[0], x);
       past[number] = [...all.values()].sort((x, y) => y[0] - x[0]).slice(0, KEPT);
