@@ -4,7 +4,7 @@
 // cannot use Telegram.WebApp.sendData, so the page opens a link to the bot (b) with the changes packed inside.
 // Without b the page was opened by the previous bot, from a button under the message field, and sendData works.
 const TEXTS = {
-  en: {title: 'Dashboard', theme: 'Light or dark theme, on this phone only', space: 'Storage', of: 'of', gb: 'GB', week: 'MP3 in 7 days', all: 'MP3 in all', made: 'Conversions', today: 'Today',
+  en: {title: 'Dashboard', theme: 'Light or dark theme, on this phone only', space: 'Cache', of: 'of', gb: 'GB', week: 'MP3 in 7 days', all: 'MP3 in all', made: 'Conversions', today: 'Today',
     people: 'Users', nobody: 'Nobody yet. Add the first number with the plus.', shut: 'Close', you: 'Admin', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
     add: 'Add a number', name: 'Name or note', withLink: 'Also make a personal link', addButton: 'Add to the list',
     saveNote: 'Change the name', link: 'Make a personal link', remove: 'Remove', undo: 'Undo', free: 'Unblock',
@@ -16,7 +16,7 @@ const TEXTS = {
     full: 'These do not all fit in one go. Apply the earlier changes first, then add this one.', long: 'This name is too long. Make it shorter.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
     badLink: 'Nothing to show. Open this page with the button in the bot.', outside: 'Open this page with the button in the bot: it cannot send from here.'},
-  ru: {title: 'Панель управления', theme: 'Светлая или тёмная тема, только на этом телефоне', space: 'Память', of: 'из', gb: 'ГБ', week: 'MP3 за 7 дней', all: 'MP3 всего', made: 'Конвертации', today: 'Сегодня',
+  ru: {title: 'Панель управления', theme: 'Светлая или тёмная тема, только на этом телефоне', space: 'Кэш', of: 'из', gb: 'ГБ', week: 'MP3 за 7 дней', all: 'MP3 всего', made: 'Конвертации', today: 'Сегодня',
     people: 'Пользователи', nobody: 'Пока никого. Добавьте первый номер плюсом.', shut: 'Закрыть', you: 'Админ', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
     add: 'Добавить номер', name: 'Имя или заметка', withLink: 'Сразу сделать личную ссылку', addButton: 'Добавить в список',
     saveNote: 'Изменить имя', link: 'Сделать личную ссылку', remove: 'Убрать', undo: 'Отменить', free: 'Разблокировать',
@@ -28,7 +28,7 @@ const TEXTS = {
     full: 'Это уже не помещается вместе с остальными. Сначала примените прежние изменения, потом добавьте это.', long: 'Имя слишком длинное. Сократите его.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
     badLink: 'Показать нечего. Откройте страницу кнопкой в боте.', outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.'},
-  he: {title: 'לוח בקרה', theme: 'ערכת נושא בהירה או כהה, רק בטלפון הזה', space: 'אחסון', of: 'מתוך', gb: 'GB', week: 'MP3 ב-7 ימים', all: 'MP3 בסך הכול', made: 'המרות', today: 'היום',
+  he: {title: 'לוח בקרה', theme: 'ערכת נושא בהירה או כהה, רק בטלפון הזה', space: 'מטמון', of: 'מתוך', gb: 'GB', week: 'MP3 ב-7 ימים', all: 'MP3 בסך הכול', made: 'המרות', today: 'היום',
     people: 'משתמשים', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון בכפתור הפלוס.', shut: 'סגירה', you: 'מנהל', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
     add: 'הוספת מספר', name: 'שם או הערה', withLink: 'ליצור גם קישור אישי', addButton: 'הוספה לרשימה',
     saveNote: 'שינוי השם', link: 'יצירת קישור אישי', remove: 'הסרה', undo: 'ביטול', free: 'שחרור מחסימה',
