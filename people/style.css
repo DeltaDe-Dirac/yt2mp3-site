@@ -6,7 +6,7 @@ body{margin:0;padding:16px 16px 96px;font:16px/1.35 system-ui,sans-serif;color:v
 #sky{position:fixed;top:0;left:0;width:100%;z-index:-1;pointer-events:none}
 main{max-width:480px;margin:0 auto}
 .box{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:var(--panel)}
-#top{position:relative;display:grid;grid-template-columns:132px 1fr;gap:4px 16px;align-items:center}
+#top{--gauge:132px;position:relative;display:grid;grid-template-columns:var(--gauge) 1fr;gap:4px 16px;align-items:center}
 #theme{position:absolute;top:0;inset-inline-start:0;z-index:1;display:grid;place-items:center;width:44px;min-height:44px;margin:0;padding:0 0 6px;padding-inline-end:6px;border:0;color:var(--label);background:none}
 #theme svg{width:20px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #theme .moon{stroke:none}
@@ -15,7 +15,7 @@ main{max-width:480px;margin:0 auto}
 #gauge svg{display:block;width:100%}
 .track,#part{fill:none;stroke:var(--track);stroke-width:10;stroke-linecap:round}
 #part{stroke:var(--mark);stroke-width:5;filter:var(--shine)}
-#middle{position:absolute;top:0;left:0;right:0;height:132px;display:flex;flex-direction:column;justify-content:center;direction:ltr}
+#middle{position:absolute;top:0;left:0;right:0;height:var(--gauge);display:flex;flex-direction:column;justify-content:center;direction:ltr}
 #middle b{font-size:19px}
 #middle span,.under{font-size:12px;color:var(--label)}
 .under{display:block;margin-top:-20px}
@@ -24,7 +24,14 @@ dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;p
 dl div:last-child{border:0}
 dt{font-size:14px;color:var(--label)}
 dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-#week{color:var(--num)}
+#made h3{margin:0 0 10px;text-align:center}
+#made dl{display:flex;justify-content:space-around;gap:4px}
+#made dl div{display:flex;flex-direction:column-reverse;align-items:center;gap:0;padding:0;border:0}
+#made dt{font-size:12px;white-space:nowrap}
+#made dd{font-size:22px}
+#today{color:var(--num)}
+@media(max-width:400px){#top{--gauge:112px;column-gap:10px}#middle b{font-size:17px}#made dd{font-size:18px}}
+@media(max-width:340px){#top{--gauge:96px}#middle b{font-size:14px}#made dd{font-size:15px}#middle span,.under,#made dt{font-size:11px}}
 #tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:6px;margin:0 0 10px;padding:5px;border-radius:16px;background:var(--panel)}
 #tabs button{min-height:62px;margin:0;padding:6px 4px;border-color:transparent;font-size:13px;line-height:1.2;color:var(--label);background:none}
 #tabs b{display:block;margin-top:3px;font-size:17px;color:var(--text)}

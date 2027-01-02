@@ -4,11 +4,11 @@
 // cannot use Telegram.WebApp.sendData, so the page opens a link to the bot (b) with the changes packed inside.
 // Without b the page was opened by the previous bot, from a button under the message field, and sendData works.
 const TEXTS = {
-  en: {title: 'Dashboard', theme: 'Light or dark theme, on this phone only', space: 'Storage', of: 'of', gb: 'GB', week: 'MP3 in 7 days', all: 'MP3 in all', joined: 'Joined',
+  en: {title: 'Dashboard', theme: 'Light or dark theme, on this phone only', space: 'Storage', of: 'of', gb: 'GB', week: 'MP3 in 7 days', all: 'MP3 in all', made: 'Conversions', today: 'Today',
     people: 'Users', nobody: 'Nobody yet. Add the first number with the plus.', shut: 'Close', you: 'Admin', waiting: 'not joined yet', last: 'last {d}', never: 'no downloads yet',
     add: 'Add a number', name: 'Name or note', withLink: 'Also make a personal link', addButton: 'Add to the list',
     saveNote: 'Change the name', link: 'Make a personal link', remove: 'Remove', undo: 'Undo', free: 'Unblock',
-    access: 'Access', stopped: 'Blocked', black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'In all', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
+    access: 'Access', stopped: 'Blocked', black: 'Blacklist', tried: 'No access', empty: 'Empty.', who: 'Who', inWeek: '7 days', inAll: 'All time', times: 'Times', lastOne: 'Last', firstOne: 'first {d}',
     more: 'Next rows', first: 'Back to the first rows', rows: 'Rows {a}–{b} of {z}', cancelLink: 'Cancel the link', linked: 'has a link', willUnlink: 'the link will be cancelled', willAdd: 'will be added', willAddLink: 'will be added, with a link', willNote: 'new name: {x}', willLink: 'a link will come in the chat', willRemove: 'will be removed and lose access', willFree: 'will be unblocked',
     back: 'Back to the lists', earlier: 'Earlier', newest: 'To the latest', whole: 'Full track', piece: 'Part', trash: 'Remove {x}', keep: 'Keep {x}',
     features: 'Features', onAll: 'On for everyone', offAll: 'Off for everyone except you', willOn: 'will be switched on for everyone', willOff: 'will be switched off for everyone except you',
@@ -16,7 +16,7 @@ const TEXTS = {
     full: 'These do not all fit in one go. Apply the earlier changes first, then add this one.', long: 'This name is too long. Make it shorter.',
     sent: 'Sent to the bot.', failed: 'Not sent. Close this page and open it again with the button in the bot.',
     badLink: 'Nothing to show. Open this page with the button in the bot.', outside: 'Open this page with the button in the bot: it cannot send from here.'},
-  ru: {title: 'Панель управления', theme: 'Светлая или тёмная тема, только на этом телефоне', space: 'Память', of: 'из', gb: 'ГБ', week: 'MP3 за 7 дней', all: 'MP3 всего', joined: 'Вошли',
+  ru: {title: 'Панель управления', theme: 'Светлая или тёмная тема, только на этом телефоне', space: 'Память', of: 'из', gb: 'ГБ', week: 'MP3 за 7 дней', all: 'MP3 всего', made: 'Конвертации', today: 'Сегодня',
     people: 'Пользователи', nobody: 'Пока никого. Добавьте первый номер плюсом.', shut: 'Закрыть', you: 'Админ', waiting: 'ещё не вошёл', last: 'последний {d}', never: 'загрузок пока нет',
     add: 'Добавить номер', name: 'Имя или заметка', withLink: 'Сразу сделать личную ссылку', addButton: 'Добавить в список',
     saveNote: 'Изменить имя', link: 'Сделать личную ссылку', remove: 'Убрать', undo: 'Отменить', free: 'Разблокировать',
@@ -28,7 +28,7 @@ const TEXTS = {
     full: 'Это уже не помещается вместе с остальными. Сначала примените прежние изменения, потом добавьте это.', long: 'Имя слишком длинное. Сократите его.',
     sent: 'Отправлено боту.', failed: 'Не отправилось. Закройте страницу и откройте её снова кнопкой в боте.',
     badLink: 'Показать нечего. Откройте страницу кнопкой в боте.', outside: 'Откройте страницу кнопкой в боте: здесь отправить нельзя.'},
-  he: {title: 'לוח בקרה', theme: 'ערכת נושא בהירה או כהה, רק בטלפון הזה', space: 'אחסון', of: 'מתוך', gb: 'GB', week: 'MP3 ב-7 ימים', all: 'MP3 בסך הכול', joined: 'הצטרפו',
+  he: {title: 'לוח בקרה', theme: 'ערכת נושא בהירה או כהה, רק בטלפון הזה', space: 'אחסון', of: 'מתוך', gb: 'GB', week: 'MP3 ב-7 ימים', all: 'MP3 בסך הכול', made: 'המרות', today: 'היום',
     people: 'משתמשים', nobody: 'אין עדיין אף אחד. הוסיפו מספר ראשון בכפתור הפלוס.', shut: 'סגירה', you: 'מנהל', waiting: 'עוד לא הצטרף', last: 'אחרון {d}', never: 'אין עדיין הורדות',
     add: 'הוספת מספר', name: 'שם או הערה', withLink: 'ליצור גם קישור אישי', addButton: 'הוספה לרשימה',
     saveNote: 'שינוי השם', link: 'יצירת קישור אישי', remove: 'הסרה', undo: 'ביטול', free: 'שחרור מחסימה',
@@ -391,7 +391,7 @@ const CARDS = [
       const [total, columns] = TABS[k], row = make('tr'), here = Array.isArray(data.o) ? data.o[i] : 0;
       row.append(...columns.map(c => make('th', '', c && t(c))));
       get('pane-' + k).querySelector('thead').append(row);
-      get('tab-' + k).querySelector('b').textContent = k === 'd' ? share(data.k[2], data.k[3]) : data.k[total];      // blocked / all of them
+      get('tab-' + k).querySelector('b').textContent = k === 'd' ? share(data.k[2], data.k[3]) : k === 'p' ? share(data.k[1], data.k[0]) : data.k[total];      // blocked / all who tried, joined / all on the list
       // A long list does not fit in one address: the bot answers with a new button for the next rows of this tab.
       const end = here + data[k].length, pager = get('pane-' + k).querySelector('.pager');
       if (!Array.isArray(data.o) || (!here && end >= data.k[total])) return;
@@ -488,13 +488,14 @@ const CARDS = [
 
   function start() {
     const gb = mb => (mb / 1024).toLocaleString(lang, {maximumFractionDigits: 1});
-    const [used, limit] = data.c, [people, joined] = data.k;
+    const [used, limit] = data.c;
     get('used').textContent = gb(used) + ' ' + t('gb');
     get('limit').textContent = t('of') + ' ' + gb(limit);
     get('part').setAttribute('stroke-dasharray', Math.min(1000, 1000 * used / limit) + ' 2000');
     get('week').textContent = data.w[0];
     get('all').textContent = data.w[1];
-    get('joined').textContent = '\u2066' + joined + ' / ' + people + '\u2069';
+    get('today').textContent = data.w[2];
+    get('today').parentElement.hidden = data.w[2] === undefined;      // the bot of the previous version does not send it
     tabs();
     remember();
     if (data.f) open = data.f[0];       // the button came for this person's earlier conversions
