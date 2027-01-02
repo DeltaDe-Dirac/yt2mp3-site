@@ -308,7 +308,7 @@ const TEXTS = {
     scrollTo(0, number ? 0 : listAt);
   }
 
-  const hour = s => new Date(s * 1000).toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'});
+  const hour = s => new Date(s * 1000).toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
 
   // Three tabs, each with its own table. Changes wait in all of them until they are applied together.
   const TABS = {p: [0, ['who', 'inWeek', 'inAll', '']], x: [2, ['who', 'lastOne', '']], q: [3, ['who', 'times', 'lastOne']]};
