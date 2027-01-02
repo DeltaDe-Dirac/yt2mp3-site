@@ -1,5 +1,5 @@
-:root{--bg:#eaf5fd;--hole:#fff;--field:#fff;--panel:#f1f5f4e6;--track:#d6dfdb;--text:#15201c;--label:#56645f;--mark:#0b9a62;--five:#d23b3b;--num:#bc8200;--go:#0b9a62;--on:#fff;--halo:none;--shine:none}
-.dark{--bg:#151b33;--hole:#12161c;--field:#12161c;--panel:#1a2028e6;--track:#2c3541;--text:#f3f6f9;--label:#a3aebf;--mark:#3dff8f;--five:#ff3b5c;--num:#fff03a;--go:#15251e;--on:#3dff8f;--halo:drop-shadow(0 0 5px #3dff8f80);--shine:drop-shadow(0 0 3px #3dff8f90)}
+:root{--bg:#eaf5fd;--hole:#fff;--field:#fff;--panel:#f1f5f4e6;--track:#d6dfdb;--text:#15201c;--label:#56645f;--mark:#0b9a62;--five:#d23b3b;--num:#bc8200;--go:#0b9a62;--calm:#d6dfdbd9;--on:#fff;--halo:none;--shine:none}
+.dark{--bg:#151b33;--hole:#12161c;--field:#12161c;--panel:#1a2028e6;--track:#2c3541;--text:#f3f6f9;--label:#a3aebf;--mark:#3dff8f;--five:#ff3b5c;--num:#fff03a;--go:#15251e;--calm:#2c3541d9;--on:#3dff8f;--halo:drop-shadow(0 0 5px #3dff8f80);--shine:drop-shadow(0 0 3px #3dff8f90)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;padding:16px 16px 96px;font:16px/1.35 system-ui,sans-serif;color:var(--text);background:var(--bg)}
@@ -27,8 +27,12 @@ dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 #tabs [aria-selected=true]{color:var(--text);background:var(--field);border-color:var(--mark)}
 #tabs [aria-selected=true] b{color:var(--mark)}
 h3{margin:0 0 8px;font-size:16px}
-body.plus{padding-bottom:172px}
-#plus{position:fixed;inset-inline-start:16px;bottom:90px;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin:0;padding:0 0 4px;border-color:var(--mark);border-radius:50%;font-size:34px;line-height:1;color:var(--on);background:var(--go);filter:var(--halo)}
+body.plus,body.back{padding-bottom:172px}
+#plus,#back{position:fixed;bottom:90px;z-index:1;display:grid;place-items:center;width:60px;height:60px;margin:0;padding:0 0 4px;border-color:var(--mark);border-radius:50%;font-size:34px;line-height:1;color:var(--on);background:var(--go);filter:var(--halo)}
+#plus{inset-inline-start:16px}
+#back{right:16px;padding:0;color:var(--text);border-color:var(--label);background:var(--calm);filter:none}
+#back svg{width:28px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] #back svg{transform:scaleX(-1)}
 #adding{top:12px;bottom:auto;width:min(448px,calc(100% - 32px));max-height:calc(100dvh - 24px);margin:0 auto;padding:16px;overflow:auto;border:1px solid var(--track);border-radius:16px;color:var(--text);background:var(--hole)}
 #adding::backdrop{background:#000a}
 #adding h3{margin-inline-end:44px;font-size:18px;line-height:36px}
@@ -59,8 +63,6 @@ td .sub{display:block;overflow-wrap:anywhere}
 .rail i{display:block;height:100%;border-radius:2px;background:var(--mark)}
 .dot{display:inline-block;width:10px;height:10px;margin-inline-end:8px;border:2px solid var(--mark);border-radius:50%}
 .dot.on{background:var(--mark)}
-.back{width:auto;margin:0 0 10px;background:var(--panel)}
-.back::before{content:"‹";margin-inline-end:8px;font-size:20px;line-height:1}
 .whole .sub{display:block}
 .whole b{font-size:18px;overflow-wrap:anywhere}
 #person dl{margin-top:8px}

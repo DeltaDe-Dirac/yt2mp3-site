@@ -297,7 +297,7 @@ const TEXTS = {
         else { changes.unlink.add(number); changes.link.delete(number); }
       }, !off && !changes.link.has(number))));
     }
-    return [button(t('back'), () => turn(''), 'back'), top, ...(joined && Array.isArray(data.h) ? [history(number, data.p.indexOf(p))] : [])];
+    return [top, ...(joined && Array.isArray(data.h) ? [history(number, data.p.indexOf(p))] : [])];
   }
   let listAt = 0;
   function turn(number) {      // '' goes back to the lists, to the same place
@@ -314,7 +314,9 @@ const TEXTS = {
   let shown = 'p';
   function plus() {      // adds a number, so it is only over the list of people
     get('plus').hidden = shown !== 'p' || Boolean(open) || sent;
+    get('back').hidden = get('person').hidden;      // the way back to the lists, only on a person's own page
     document.body.classList.toggle('plus', !get('plus').hidden);
+    document.body.classList.toggle('back', !get('back').hidden);
   }
   function show(tab) {
     shown = tab;
@@ -442,6 +444,8 @@ const TEXTS = {
     }
     const adding = get('adding');
     get('plus').setAttribute('aria-label', t('add'));
+    get('back').setAttribute('aria-label', t('back'));
+    get('back').addEventListener('click', () => turn(''));
     get('shut').setAttribute('aria-label', t('shut'));
     get('plus').addEventListener('click', () => { note = ''; draw(); adding.showModal(); });
     get('shut').addEventListener('click', () => adding.close());
