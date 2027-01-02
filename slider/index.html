@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; img-src https://i.ytimg.com; base-uri 'none'; form-action 'none'">
 <title>Choose a part</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -28,6 +28,7 @@
   </div>
   </div>
   <div id="middle-row">
+  <div id="name" hidden><div id="song"></div><div id="artist"></div></div>
   <div id="dial">
     <svg id="face" viewBox="-168 -168 336 336" aria-hidden="true">
       <circle id="plate" r="166"></circle>
@@ -38,8 +39,7 @@
       <clipPath id="round"><circle cy="-20" r="84"></circle></clipPath>
       <g id="cover" clip-path="url(#round)"></g>
       <circle id="shade" cy="-20" r="86"></circle>
-      <text id="song" y="98"></text>
-      <text id="artist" y="120"></text>
+      <text id="piece" y="113"><tspan id="from"></tspan> – <tspan id="to"></tspan></text>
     </svg>
     <svg id="disc" viewBox="-168 -168 336 336">
       <path id="part" pathLength="1000" d="M-96.17 96.17A136 136 0 1 1 96.17 96.17"></path>
@@ -56,6 +56,6 @@
   </div>
 </main>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

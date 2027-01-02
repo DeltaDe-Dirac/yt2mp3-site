@@ -77,6 +77,9 @@ const TEXTS = {
     get('part').setAttribute('stroke-dasharray', '0 ' + from + ' ' + size + ' 2000');
     get('length').textContent = show(b - a);
     get('total').textContent = show(duration);
+    get('from').textContent = show(a);      // on the disc: where the piece starts and ends
+    get('to').textContent = show(b);
+    get('face').classList.toggle('long', duration >= 3600);
     for (const id of ['bar', 'dial']) {
       get(id).hidden = short || !valid;
       get(id).classList.toggle('off', off || full);
@@ -279,7 +282,7 @@ const TEXTS = {
     get('marks').appendChild(el);
   }
 
-  // The song on the disc. All of it is optional: a button sent before has no p, and then only the notes are there.
+  // The song. All of it is optional: a button sent before has no p, and then only the notes are there.
   function song() {
     const packed = /[#&?]p=([A-Za-z0-9_-]+)/.exec(location.hash);
     try {
@@ -287,22 +290,35 @@ const TEXTS = {
       return JSON.parse(new TextDecoder().decode(bytes)).map(x => typeof x === 'string' ? x : '');
     } catch { return []; }
   }
-  // One line inside the disc: first a smaller letter, then without what stands in brackets, then a shorter text.
-  // Plain text only, it comes from YouTube.
-  function line(id, words, sizes, room) {
-    const el = get(id), whole = words.replace(/\s+/g, ' ').trim(), name = whole.replace(/(\S)\s*[([【|].*$/, '$1');
-    const rtl = /^[^\p{L}]*[\p{Script=Hebrew}\p{Script=Arabic}]/u.test(whole);
-    el.setAttribute('direction', rtl ? 'rtl' : 'ltr');
-    for (const text of new Set([whole, name])) for (const size of sizes) {
-      el.textContent = text;
-      el.style.fontSize = size + 'px';
-      if (el.getComputedTextLength() <= room) return;
+  // The title and the artist above the disc. Plain text only, it comes from YouTube.
+  const tidy = words => words.replace(/\s+/g, ' ').trim();
+  function label(title, artist) {
+    for (const [id, words] of [['song', tidy(title)], ['artist', tidy(artist)]]) {
+      get(id).textContent = words;
+      get(id).dir = /^[^\p{L}]*[\p{Script=Hebrew}\p{Script=Arabic}]/u.test(words) ? 'rtl' : 'ltr';
     }
-    const letters = Array.from(name);
-    while (letters.length && el.getComputedTextLength() > room) {
-      letters.pop();
-      el.textContent = letters.join('').replace(/[\s\-–—|:,([]+$/, '') + '…';
+    get('name').hidden = !tidy(title + artist);
+    fit();
+  }
+  // A title that does not fit goes by slowly; with "reduce motion" on the phone it takes two lines and stands still.
+  function fit() {
+    const el = get('song'), words = el.dataset.words || el.textContent;
+    el.classList.remove('wide');
+    el.textContent = words;
+    if (el.scrollWidth <= el.clientWidth) return;
+    el.dataset.words = words;
+    const row = document.createElement('div');
+    for (const copy of [0, 1]) {
+      const one = document.createElement('span');
+      one.textContent = words;
+      if (copy) one.setAttribute('aria-hidden', 'true');
+      row.appendChild(one);
     }
+    el.replaceChildren(row);
+    el.classList.add('wide');
+    const way = row.firstChild.getBoundingClientRect().width + 48;      // 48 is the gap in the style
+    row.style.setProperty('--way', (el.dir === 'rtl' ? way : -way) + 'px');
+    row.style.setProperty('--time', way / 32 + 's');
   }
   function cover(id, names) {
     if (!names.length) return;
@@ -373,10 +389,10 @@ const TEXTS = {
       const haze = ['58,47,107,.6', '58,47,107,.3', '58,47,107,0'];
       blob(w * .9, top + (h - top) * .2, w * .6, haze, .8);
       blob(w * .1, top + (h - top) * .8, w * .7, haze, .7);
-      const line = get('status').getBoundingClientRect();
+      const lines = ['status', 'name'].map(id => get(id).getBoundingClientRect());
       for (let i = Math.round(w * (h - top) / 1900); i > 0; i--) {
         const x = random() * w, y = top + 6 + random() * (h - top - 6), r = .4 + random() * .8, light = .35 + random() * .65, big = random() < .07;
-        if (y > line.top + scrollY - 4 && y < line.bottom + scrollY + 4) continue;      // the hint stays clean
+        if (lines.some(line => y > line.top + scrollY - 4 && y < line.bottom + scrollY + 4)) continue;      // the words stay clean
         if (big) blob(x, y, 8, ['200,215,255,.55', '200,215,255,.12', '200,215,255,0'], 1);
         c.fillStyle = 'rgba(255,255,255,' + (big ? 1 : light) + ')';
         c.beginPath();
@@ -392,7 +408,7 @@ const TEXTS = {
       }
     }
   }
-  window.addEventListener('resize', paint);
+  window.addEventListener('resize', () => { fit(); paint(); });
 
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
@@ -415,10 +431,9 @@ const TEXTS = {
     theme();
     app.onEvent('themeChanged', theme);
   }
+  const [video = '', title = '', artist = ''] = song();
+  label(title, artist);
   draw();
   paint();
-  const [video = '', title = '', artist = ''] = song();
-  line('song', title, [17, 15.5, 14], 146);
-  line('artist', artist, [14, 13], 146);
   if (/^[A-Za-z0-9_-]{11}$/.test(video)) cover(video, ['hq720', 'mqdefault']);
 })();

@@ -1,11 +1,11 @@
-:root{--bg:#eaf5fd;--hole:#fff;--field:#fff;--panel:#f1f5f4d9;--plate:#f1f5f4;--track:#d6dfdb;--text:#15201c;--label:#56645f;--mark:#0b9a62;--five:#d23b3b;--num:#8a6000;--go:#0b9a62;--on:#fff;--halo:none;--soft:0;--shine:none;--glow5:none;--glowN:none}
-.dark{--bg:#151b33;--hole:#12161c;--field:#1a2028;--panel:transparent;--plate:#1a2028;--track:#2c3541;--text:#f3f6f9;--label:#a3aebf;--mark:#3dff8f;--five:#ff3b5c;--num:#fff03a;--go:#15251e;--on:#3dff8f;--halo:drop-shadow(0 0 5px #3dff8f80);--soft:.2;--shine:0 0 8px #3dff8f80;--glow5:drop-shadow(0 0 3px #ff3b5cb0);--glowN:0 0 9px #fff03a90}
+:root{--bg:#eaf5fd;--hole:#fff;--field:#fff;--panel:#f1f5f4d9;--plate:#f1f5f4;--track:#d6dfdb;--text:#15201c;--label:#56645f;--mark:#0b9a62;--five:#d23b3b;--num:#8a6000;--go:#0b9a62;--on:#fff;--halo:none;--soft:0;--shine:none;--glow5:none;--glowN:none;--glowD:none}
+.dark{--bg:#151b33;--hole:#12161c;--field:#1a2028;--panel:transparent;--plate:#1a2028;--track:#2c3541;--text:#f3f6f9;--label:#a3aebf;--mark:#3dff8f;--five:#ff3b5c;--num:#fff03a;--go:#15251e;--on:#3dff8f;--halo:drop-shadow(0 0 5px #3dff8f80);--soft:.2;--shine:0 0 8px #3dff8f80;--glow5:drop-shadow(0 0 3px #ff3b5cb0);--glowN:0 0 9px #fff03a90;--glowD:drop-shadow(0 0 4px #fff03a80)}
 *{box-sizing:border-box}
 body{--foot:max(16px,8px + env(safe-area-inset-bottom,0px),8px + var(--tg-safe-area-inset-bottom,0px));margin:0;padding:16px 16px var(--foot);font:16px system-ui,sans-serif;text-align:center;color:var(--text);background:var(--bg);-webkit-user-select:none;user-select:none}
 #sky{position:fixed;top:0;left:0;width:100%;z-index:-1;pointer-events:none}
 #panel{margin:-8px -8px 0;padding:8px 8px 6px;border-radius:16px;background:var(--panel)}
 main{display:flex;flex-direction:column;max-width:480px;min-height:calc(var(--tg-viewport-stable-height,100vh) - 16px - var(--foot));margin:0 auto}
-#middle-row{flex:1;display:flex;align-items:center;justify-content:center}      /* the dial in the middle, the buttons under the thumb */
+#middle-row{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}      /* the dial in the middle, the buttons under the thumb */
 [hidden]{display:none!important}
 .times{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:start;font-size:14px;color:var(--label)}
 .times input,.times output{display:block;width:100%;margin-top:4px;padding:8px 2px;border:0;border-radius:10px;font:600 20px system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;color:var(--text);background:transparent}
@@ -37,8 +37,17 @@ main{display:flex;flex-direction:column;max-width:480px;min-height:calc(var(--tg
 .fine #shade{opacity:.72}
 #dial text{text-anchor:middle;font-variant-numeric:tabular-nums;fill:var(--label)}
 #plate{fill:var(--plate)}
-#dial #song{font-size:17px;font-weight:700;fill:var(--text)}
-#artist{font-size:14px}
+#dial #piece{font-size:23px;font-weight:700;fill:var(--num);filter:var(--glowD)}
+#dial .long #piece{font-size:17px}
+#name{width:100%;margin-top:10px}
+#song,#artist{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 16px;line-height:1.3}
+#song{font-size:20px;font-weight:700}
+#artist{font-size:15px;color:var(--label)}
+/* A title wider than the screen: it rests, goes by once, and its second copy stands where the first one was. */
+#song.wide{text-overflow:clip;-webkit-mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 16px),transparent);mask:linear-gradient(90deg,transparent,#000 16px calc(100% - 16px),transparent)}
+#song.wide div{display:flex;gap:48px;width:max-content;animation:pass var(--time) linear infinite}
+@keyframes pass{0%,20%{transform:none}to{transform:translateX(var(--way))}}
+@media (prefers-reduced-motion:reduce){#song.wide{white-space:normal;-webkit-mask:none;mask:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding:0;margin:0 16px}#song.wide div{display:inline;animation:none}#song.wide span+span{display:none}}
 #marks path{stroke:var(--label);stroke-width:1.5;opacity:.6}
 #marks .five{stroke:var(--five);stroke-width:2.5;opacity:1;filter:var(--glow5)}
 .track{fill:none;stroke:var(--track);stroke-width:22;stroke-linecap:round}
@@ -55,5 +64,6 @@ button{display:block;width:100%;min-height:46px;padding:4px;border:1px solid var
 #full[aria-pressed=true]{color:var(--mark);border-color:var(--mark)}
 #convert{margin-top:10px;min-height:52px;font-weight:600;color:var(--on);background:var(--go);border-color:var(--mark);filter:var(--halo)}
 #full:disabled,#convert:disabled{color:var(--label);background:var(--hole);border-color:var(--track);filter:none}
-@media (max-height:680px){body{padding-top:8px}main{min-height:calc(var(--tg-viewport-stable-height,100vh) - 8px - var(--foot))}#rail{margin-top:4px}#dial{width:300px;margin-top:6px}p{margin:6px 0}}
-@media (max-height:600px){#dial{width:248px}#rail{margin-top:0}.ends{margin-top:-8px}#middle-row #dial{margin-top:0}p{margin:3px 0;min-height:2.4em}#convert{margin-top:8px}}
+@media (max-height:680px){body{padding-top:8px}main{min-height:calc(var(--tg-viewport-stable-height,100vh) - 8px - var(--foot))}#rail{margin-top:4px}#dial{width:300px;margin-top:6px}#name{margin-top:4px}#song{font-size:18px}#artist{font-size:14px}#name:not([hidden])~#dial{width:270px}p{margin:6px 0}}
+@media (max-height:600px){#dial{width:248px}#rail{margin-top:0}.ends{margin-top:-8px}#middle-row #dial{margin-top:0}p{margin:3px 0;min-height:2.4em}#convert{margin-top:8px}#name:not([hidden])~#dial{width:219px}}
+@media (max-height:600px) and (prefers-reduced-motion:reduce){#song.wide{font-size:16px}#name:not([hidden])~#dial{width:200px}}
